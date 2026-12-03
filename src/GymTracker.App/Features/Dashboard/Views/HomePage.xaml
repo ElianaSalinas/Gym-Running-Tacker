@@ -1,0 +1,33 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Dashboard.Views.HomePage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Dashboard.ViewModels"
+    x:DataType="vm:HomeViewModel"
+    Title="Inicio">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Ajustes" Command="{Binding OpenSettingsCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="{Binding Greeting}" FontSize="28" FontFamily="OpenSansSemibold" />
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12" IsVisible="{Binding HasProfile, Converter={StaticResource InvertedBoolConverter}}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Empieza por tu perfil" FontSize="18" FontFamily="OpenSansSemibold" />
+                    <Label Text="Tu nombre, altura y si prefieres kg/cm o lb/in. Todo se guarda solo en este teléfono, cifrado." />
+                    <Button Text="Completar perfil" Command="{Binding OpenSettingsCommand}" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Resumen de hoy" FontSize="18" FontFamily="OpenSansSemibold" />
+                    <Label Text="Aquí verás pasos, calorías, macros, agua, entreno y peso a medida que se construyan los módulos." />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

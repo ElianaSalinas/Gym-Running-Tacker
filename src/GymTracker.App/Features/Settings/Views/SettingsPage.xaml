@@ -1,0 +1,40 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Settings.Views.SettingsPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Settings.ViewModels"
+    x:DataType="vm:SettingsViewModel"
+    Title="Ajustes">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Perfil" FontSize="20" FontFamily="OpenSansSemibold" />
+
+            <Label Text="Nombre" />
+            <Entry Text="{Binding Name}" Placeholder="Tu nombre" />
+
+            <Label Text="Unidades" />
+            <Picker ItemsSource="{Binding UnitOptions}" SelectedIndex="{Binding UnitIndex}" />
+
+            <Label Text="{Binding HeightLabel}" />
+            <Entry Text="{Binding Height}" Keyboard="Numeric" Placeholder="Opcional" />
+
+            <Label Text="Tema" />
+            <Picker ItemsSource="{Binding ThemeOptions}" SelectedIndex="{Binding ThemeIndex}" />
+
+            <Button Text="Guardar perfil" Command="{Binding SaveCommand}" />
+
+            <BoxView HeightRequest="1" Margin="0,12" Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+
+            <Label Text="Tus datos" FontSize="20" FontFamily="OpenSansSemibold" />
+            <Label Text="Todo se guarda solo en este teléfono, cifrado. Si cambias o pierdes el teléfono, solo podrás recuperar lo que hayas exportado. Haz una copia cada semana." />
+
+            <Button Text="Exportar copia (JSON)" Command="{Binding ExportJsonCommand}" />
+            <Button Text="Exportar para hojas de cálculo (CSV)" Command="{Binding ExportCsvCommand}" />
+            <Button Text="Importar copia (JSON)" Command="{Binding ImportJsonCommand}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding Status}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
