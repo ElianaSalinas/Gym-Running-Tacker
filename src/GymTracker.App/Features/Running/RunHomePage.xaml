@@ -1,0 +1,50 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Running.RunHomePage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Running"
+    x:DataType="vm:RunHomeViewModel"
+    Title="Correr">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                   IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Border Padding="14" StrokeShape="RoundRectangle 12" StrokeThickness="0" IsVisible="{Binding HasActive}"
+                    BackgroundColor="{AppThemeBinding Light=#FCE4EC, Dark=#3D1A2A}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ContinueCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Carrera en curso" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Continuar ›" VerticalOptions="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                </Grid>
+            </Border>
+
+            <Button Text="Empezar carrera" FontSize="20" HeightRequest="64" CornerRadius="32"
+                    Command="{Binding StartCommand}" IsVisible="{Binding HasActive, Converter={StaticResource InvertedBoolConverter}}" />
+            <Label Text="Sigue la ruta con el GPS del teléfono, también con la pantalla apagada. Para empezar con buena señal, sal al aire libre y espera unos segundos."
+                   FontSize="13" IsVisible="{Binding HasActive, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Label Text="{Binding Totals}" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding History}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:RunRow">
+                        <Grid ColumnDefinitions="*,Auto" Padding="4,12" MinimumHeightRequest="56">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer CommandParameter="{Binding .}"
+                                    Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:RunHomeViewModel}}, x:DataType=vm:RunHomeViewModel}" />
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Label Text="{Binding When}" FontSize="15" />
+                                <Label Text="{Binding Detail}" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Distance}" FontSize="18" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

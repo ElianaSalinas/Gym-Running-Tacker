@@ -18,9 +18,20 @@
 		<ApplicationVersion>1</ApplicationVersion>
 	</PropertyGroup>
 
+	<!-- Debug: firmar siempre con la misma llave de depuración. Si la firma cambia entre
+	     compilaciones, Android obliga a desinstalar la app y se borran sus datos.
+	     Es la llave de depuración estándar (contraseña pública "android"), no una llave de publicación. -->
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<AndroidKeyStore>true</AndroidKeyStore>
+		<AndroidSigningKeyStore>$(USERPROFILE)\.android\gymtracker-debug.keystore</AndroidSigningKeyStore>
+		<AndroidSigningStorePass>android</AndroidSigningStorePass>
+		<AndroidSigningKeyAlias>androiddebugkey</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>android</AndroidSigningKeyPass>
+	</PropertyGroup>
+
 	<ItemGroup>
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#0B7A55" />
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0B7A55" BaseSize="128,128" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.85" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#C2185B" BaseSize="200,200" />
 		<MauiImage Include="Resources\Images\*" />
 		<MauiFont Include="Resources\Fonts\*" />
 		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
@@ -31,6 +42,7 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
 		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Xamarin.AndroidX.Health.Connect.ConnectClient" Version="1.1.0.4" />
 	</ItemGroup>
 
 	<ItemGroup>

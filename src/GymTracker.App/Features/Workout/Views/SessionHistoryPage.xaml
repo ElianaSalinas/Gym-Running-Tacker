@@ -1,0 +1,31 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.SessionHistoryPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    x:DataType="vm:SessionHistoryViewModel"
+    Title="Historial">
+
+    <Grid RowDefinitions="Auto,*" Padding="20,8" RowSpacing="8">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+            <Label Text="Aún no has terminado ningún entrenamiento." IsVisible="{Binding IsEmpty}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SessionRow">
+                    <Border Padding="14" Margin="0,0,0,8" StrokeShape="RoundRectangle 10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}"
+                                Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:SessionHistoryViewModel}}, x:DataType=vm:SessionHistoryViewModel}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Name}" FontSize="16" FontFamily="OpenSansSemibold" />
+                            <Label Text="{Binding When}" FontSize="13" />
+                            <Label Text="{Binding Info}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

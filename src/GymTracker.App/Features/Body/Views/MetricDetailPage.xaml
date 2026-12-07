@@ -1,0 +1,39 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Body.Views.MetricDetailPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Body.ViewModels"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:MetricDetailViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Añadir" Command="{Binding AddCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="{Binding Summary}" />
+            <controls:SegmentedControl Items="{Binding PeriodOptions}" SelectedIndex="{Binding PeriodIndex}" />
+            <controls:PeriodChart Points="{Binding Points}" Trend="{Binding Trend}" From="{Binding From}" To="{Binding To}"
+                                  Unit="{Binding Unit}" />
+            <Label Text="{Binding Legend}" FontSize="12" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Entries}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MetricEntry">
+                        <Grid ColumnDefinitions="*,Auto,Auto" Padding="0,10" ColumnSpacing="8">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="{Binding When}" FontSize="14" />
+                                <Label Text="{Binding Note}" FontSize="12" IsVisible="{Binding Note, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Value}" FontSize="16" VerticalOptions="Center" />
+                            <Button Grid.Column="2" Text="Borrar" FontSize="13" Padding="10,0" MinimumHeightRequest="44"
+                                    BackgroundColor="Transparent" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                                    Command="{Binding DeleteCommand, Source={RelativeSource AncestorType={x:Type vm:MetricDetailViewModel}}, x:DataType=vm:MetricDetailViewModel}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

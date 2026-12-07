@@ -1,0 +1,52 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Nutrition.Views.FoodEditPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Nutrition.ViewModels"
+    x:DataType="vm:FoodEditViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Borrar alimento" Command="{Binding DeleteCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,12" Spacing="8">
+            <Label Text="{Binding SourceText}" FontSize="12" IsVisible="{Binding SourceText, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+            <Entry Text="{Binding Name}" Placeholder="Nombre (obligatorio)" MaxLength="80" />
+            <Entry Text="{Binding Brand}" Placeholder="Marca (opcional)" MaxLength="60" />
+            <Picker ItemsSource="{Binding BasisOptions}" SelectedIndex="{Binding BasisIndex}" Title="Valores" />
+
+            <Label Text="Valores por 100 (obligatorios)" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="*,120" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12">
+                <Label Text="Kcal" Grid.Row="0" VerticalOptions="Center" />
+                <Entry Text="{Binding Kcal}" Grid.Row="0" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Proteína (g)" Grid.Row="1" VerticalOptions="Center" />
+                <Entry Text="{Binding Protein}" Grid.Row="1" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Carbohidratos (g)" Grid.Row="2" VerticalOptions="Center" />
+                <Entry Text="{Binding Carbs}" Grid.Row="2" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Grasa (g)" Grid.Row="3" VerticalOptions="Center" />
+                <Entry Text="{Binding Fat}" Grid.Row="3" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+            </Grid>
+
+            <Label Text="Opcionales" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="*,120" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+                <Label Text="Fibra (g)" Grid.Row="0" VerticalOptions="Center" />
+                <Entry Text="{Binding Fiber}" Grid.Row="0" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Azúcar (g)" Grid.Row="1" VerticalOptions="Center" />
+                <Entry Text="{Binding Sugar}" Grid.Row="1" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Sodio (mg)" Grid.Row="2" VerticalOptions="Center" />
+                <Entry Text="{Binding Sodium}" Grid.Row="2" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+            </Grid>
+
+            <Label Text="Porción (opcional)" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+            <Label Text="Para registrar «1 unidad», «1 rebanada», etc. sin pesar." FontSize="12" />
+            <Grid ColumnDefinitions="*,90,Auto" ColumnSpacing="8">
+                <Entry Text="{Binding ServingLabel}" Placeholder="unidad, rebanada…" MaxLength="30" />
+                <Entry Grid.Column="1" Text="{Binding ServingGrams}" Keyboard="Numeric" Placeholder="cantidad" HorizontalTextAlignment="End" />
+                <Label Grid.Column="2" Text="{Binding Unit}" VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+            <Button Text="Guardar" Command="{Binding SaveCommand}" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

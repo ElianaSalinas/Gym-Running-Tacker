@@ -5,23 +5,62 @@
     Title="Ajustes">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
+        <VerticalStackLayout Padding="20" Spacing="10">
 
             <Label Text="Perfil" FontSize="20" FontFamily="OpenSansSemibold" />
 
             <Label Text="Nombre" />
             <Entry Text="{Binding Name}" Placeholder="Tu nombre" />
 
-            <Label Text="Unidades" />
-            <Picker ItemsSource="{Binding UnitOptions}" SelectedIndex="{Binding UnitIndex}" />
+            <Label Text="Altura" Margin="0,8,0,0" />
+            <Picker ItemsSource="{Binding HeightUnitOptions}" SelectedIndex="{Binding HeightUnitIndex}" Title="Unidad de la altura" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsVisible="{Binding IsHeightCm}">
+                <Entry Text="{Binding HeightCm}" Keyboard="Numeric" Placeholder="Ej.: 165" />
+                <Label Grid.Column="1" Text="cm" VerticalOptions="Center" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto,*,Auto" ColumnSpacing="8" IsVisible="{Binding IsHeightFeet}">
+                <Entry Text="{Binding HeightFeet}" Keyboard="Numeric" Placeholder="5" />
+                <Label Grid.Column="1" Text="ft" VerticalOptions="Center" />
+                <Entry Grid.Column="2" Text="{Binding HeightInches}" Keyboard="Numeric" Placeholder="5" />
+                <Label Grid.Column="3" Text="in" VerticalOptions="Center" />
+            </Grid>
 
-            <Label Text="{Binding HeightLabel}" />
-            <Entry Text="{Binding Height}" Keyboard="Numeric" Placeholder="Opcional" />
+            <Label Text="Peso" Margin="0,8,0,0" />
+            <Picker ItemsSource="{Binding WeightUnitOptions}" SelectedIndex="{Binding WeightUnitIndex}" Title="Unidad del peso" />
+            <Label Text="{Binding WeightLabel}" FontSize="13" />
+            <Entry Text="{Binding Weight}" Keyboard="Numeric" Placeholder="Opcional: se guarda como registro de hoy" />
+            <Label Text="{Binding LastWeight}" FontSize="12" />
 
-            <Label Text="Tema" />
-            <Picker ItemsSource="{Binding ThemeOptions}" SelectedIndex="{Binding ThemeIndex}" />
+            <Label Text="Medidas corporales (cintura, cadera…)" Margin="0,8,0,0" />
+            <Picker ItemsSource="{Binding MeasureUnitOptions}" SelectedIndex="{Binding MeasureUnitIndex}" Title="Unidad de las medidas" />
 
-            <Button Text="Guardar perfil" Command="{Binding SaveCommand}" />
+            <Label Text="Tema" Margin="0,8,0,0" />
+            <Picker ItemsSource="{Binding ThemeOptions}" SelectedIndex="{Binding ThemeIndex}" Title="Tema" />
+
+            <Button Text="Guardar" Command="{Binding SaveCommand}" Margin="0,8,0,0" />
+            <Label Text="{Binding Status}" />
+
+            <BoxView HeightRequest="1" Margin="0,12" Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+
+            <Label Text="Búsqueda de alimentos" FontSize="20" FontFamily="OpenSansSemibold" />
+            <Label Text="La búsqueda en internet usa USDA FoodData Central y Open Food Facts. USDA funciona sin clave con pocas búsquedas por hora; con una clave gratuita de api.data.gov no tienes ese límite." FontSize="13" />
+            <Entry Text="{Binding UsdaKey}" Placeholder="Clave de USDA (opcional)" IsPassword="True" />
+            <Button Text="Guardar clave" Command="{Binding SaveUsdaKeyCommand}" />
+            <Label Text="{Binding UsdaStatus}" FontSize="13" />
+
+            <BoxView HeightRequest="1" Margin="0,12" Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+
+            <Label Text="Animaciones de ejercicios" FontSize="20" FontFamily="OpenSansSemibold" />
+            <Label Text="Se descargan solas la primera vez que ves cada ejercicio y se quedan en este teléfono. Descárgalas todas si quieres verlas sin conexión en el gimnasio (unos 130 MB; mejor con Wi-Fi). Solo para uso personal." FontSize="13" />
+            <Label Text="{Binding MediaStatus}" FontSize="13" />
+            <ProgressBar Progress="{Binding MediaProgress}" IsVisible="{Binding IsDownloadingMedia}"
+                         ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            <Button Text="Descargar todas" Command="{Binding DownloadMediaCommand}"
+                    IsVisible="{Binding IsDownloadingMedia, Converter={StaticResource InvertedBoolConverter}}" />
+            <Button Text="Cancelar descarga" Command="{Binding CancelMediaCommand}" IsVisible="{Binding IsDownloadingMedia}" />
+            <Button Text="Borrar animaciones descargadas" Command="{Binding DeleteMediaCommand}" BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+            <Label Text="{Binding MediaAttribution}" FontSize="11" />
 
             <BoxView HeightRequest="1" Margin="0,12" Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
 
@@ -33,8 +72,10 @@
             <Button Text="Importar copia (JSON)" Command="{Binding ImportJsonCommand}" />
 
             <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
-            <Label Text="{Binding Status}" />
 
+            <BoxView HeightRequest="1" Margin="0,12" Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}" />
+            <Button Text="Licencias de datos de terceros" Command="{Binding OpenLicensesCommand}" BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

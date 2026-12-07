@@ -22,7 +22,8 @@ public class BackupTests
                 Name = "Eliana, \"la de las pesas\"",
                 HeightCm = 165.5,
                 BirthDate = new DateTime(1995, 4, 2),
-                UnitSystem = UnitSystem.Imperial,
+                WeightUnit = MassUnit.Lb,
+                HeightUnit = HeightUnit.FeetInches,
                 Sex = Sex.Female,
             })).Value!;
             trashed = (await repo.SaveAsync(new UserProfile { Name = "borrada" })).Value!;
@@ -42,7 +43,8 @@ public class BackupTests
         Assert.Equal(original.Name, restored.Name);
         Assert.Equal(original.HeightCm, restored.HeightCm);
         Assert.Equal(original.BirthDate, restored.BirthDate);
-        Assert.Equal(original.UnitSystem, restored.UnitSystem);
+        Assert.Equal(original.WeightUnit, restored.WeightUnit);
+        Assert.Equal(original.HeightUnit, restored.HeightUnit);
         Assert.Equal(original.Sex, restored.Sex);
         Assert.Equal(original.CreatedAt, restored.CreatedAt);
         Assert.True((await repo2.GetAsync(trashed.Id)).Value!.IsDeleted);

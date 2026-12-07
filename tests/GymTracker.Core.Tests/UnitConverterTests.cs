@@ -11,26 +11,38 @@ public class UnitConverterTests
         Assert.Equal(kg, UnitConverter.LbToKg(lb), 9);
 
     [Fact]
-    public void Mass_RoundTrip_IsLossless()
-    {
-        var kg = UnitConverter.MassToSi(UnitConverter.MassFromSi(72.5, UnitSystem.Imperial), UnitSystem.Imperial);
-        Assert.Equal(72.5, kg, 9);
-    }
+    public void Mass_RoundTrip_IsLossless() =>
+        Assert.Equal(72.5, UnitConverter.MassToSi(UnitConverter.MassFromSi(72.5, MassUnit.Lb), MassUnit.Lb), 9);
 
     [Fact]
-    public void Metric_IsIdentity()
+    public void Kg_And_Cm_AreIdentity()
     {
-        Assert.Equal(80, UnitConverter.MassToSi(80, UnitSystem.Metric));
-        Assert.Equal(170, UnitConverter.LengthFromSi(170, UnitSystem.Metric));
+        Assert.Equal(80, UnitConverter.MassToSi(80, MassUnit.Kg));
+        Assert.Equal(90, UnitConverter.LengthFromSi(90, LengthUnit.Cm));
     }
 
     [Fact]
     public void InchToCm_UsesExactFactor() => Assert.Equal(25.4, UnitConverter.InchToCm(10), 9);
 
-    [Fact]
-    public void UnitLabels_FollowSystem()
+    [Theory]
+    [InlineData(165, 5, 5.0)]     // 64,96 in → 5′ 5″
+    [InlineData(182.88, 6, 0.0)]  // exactamente 6 pies
+    [InlineData(182.8, 6, 0.0)]   // 71,97 in redondea a 72 → 6′ 0″, no 5′ 12″
+    public void CmToFeetInches(double cm, int feet, double inches)
     {
-        Assert.Equal("lb", UnitConverter.MassUnit(UnitSystem.Imperial));
-        Assert.Equal("cm", UnitConverter.LengthUnit(UnitSystem.Metric));
+        var (f, i) = UnitConverter.CmToFeetInches(cm);
+        Assert.Equal(feet, f);
+        Assert.Equal(inches, i, 1);
+    }
+
+    [Fact]
+    public void FeetInches_RoundTrip() =>
+        Assert.Equal(167.64, UnitConverter.FeetInchesToCm(5, 6), 2);
+
+    [Fact]
+    public void FormatHeight_FollowsUnit()
+    {
+        Assert.Equal("165 cm", UnitConverter.FormatHeight(165, HeightUnit.Cm));
+        Assert.Equal("5′ 5″", UnitConverter.FormatHeight(165, HeightUnit.FeetInches));
     }
 }

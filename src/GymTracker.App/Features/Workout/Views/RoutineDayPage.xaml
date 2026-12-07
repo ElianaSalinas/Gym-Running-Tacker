@@ -1,0 +1,50 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.RoutineDayPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    x:DataType="vm:RoutineDayViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Empezar" Command="{Binding StartCommand}" />
+        <ToolbarItem Text="Renombrar" Command="{Binding RenameCommand}" Order="Secondary" />
+        <ToolbarItem Text="Día de la semana" Command="{Binding SetWeekdayCommand}" Order="Secondary" />
+        <ToolbarItem Text="Borrar día" Command="{Binding DeleteCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20,8" RowSpacing="8">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="{Binding Weekday}" FontSize="13" />
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+            <Label Text="Aún no hay ejercicios en este día." IsVisible="{Binding IsEmpty}" />
+            <Label Text="Toca un ejercicio para cambiar series, repeticiones y descanso. Mantén pulsado y arrastra para ordenar."
+                   FontSize="12" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Exercises}" SelectionMode="None"
+                        CanReorderItems="True" ReorderCompleted="OnReorderCompleted">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:DayExerciseRow">
+                    <Border Padding="14" Margin="0,0,0,8" StrokeShape="RoundRectangle 10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}"
+                                Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:RoutineDayViewModel}}, x:DataType=vm:RoutineDayViewModel}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Name}" FontSize="16" />
+                            <Label Text="{Binding Target}" FontSize="13" />
+                            <Label Text="{Binding Alternative}" FontSize="12" IsVisible="{Binding Alternative, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Text="Añadir ejercicio" Command="{Binding AddCommand}"
+                    BackgroundColor="Transparent" BorderWidth="1"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            <Button Grid.Column="1" Text="Empezar" Command="{Binding StartCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

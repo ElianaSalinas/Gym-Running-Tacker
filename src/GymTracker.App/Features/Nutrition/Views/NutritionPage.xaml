@@ -1,0 +1,115 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Nutrition.Views.NutritionPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Nutrition.ViewModels"
+    x:DataType="vm:NutritionViewModel"
+    Title="Nutrición">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Objetivos" Command="{Binding GoalsCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8,16,24" Spacing="12">
+            <Grid ColumnDefinitions="48,*,48">
+                <Button Text="‹" FontSize="22" Padding="0" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" Command="{Binding PreviousDayCommand}" />
+                <Label Grid.Column="1" Text="{Binding DayTitle}" FontSize="20" FontFamily="OpenSansSemibold"
+                       HorizontalTextAlignment="Center" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TodayCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+                <Button Grid.Column="2" Text="›" FontSize="22" Padding="0" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" Command="{Binding NextDayCommand}" />
+            </Grid>
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding KcalText}" FontSize="20" FontFamily="OpenSansSemibold" />
+                        <Label Grid.Column="1" Text="{Binding KcalLeft}" FontSize="13" VerticalOptions="Center" />
+                    </Grid>
+                    <ProgressBar Progress="{Binding KcalProgress}" ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Macros}" Spacing="6" Margin="0,6,0,0">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MacroBar">
+                                <VerticalStackLayout Spacing="2">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Name}" FontSize="13" />
+                                        <Label Grid.Column="1" Text="{Binding Text}" FontSize="13" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding Progress}" ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Agua" FontSize="17" FontFamily="OpenSansSemibold" />
+                        <Label Grid.Column="1" Text="{Binding WaterText}" VerticalOptions="Center" />
+                    </Grid>
+                    <ProgressBar Progress="{Binding WaterProgress}" ProgressColor="#3B82F6" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding WaterButtons}" Wrap="Wrap" JustifyContent="Start">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:WaterButton">
+                                <Button Text="{Binding Label}" Margin="0,0,8,8" Padding="12,0" HeightRequest="44"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding AddWaterCommand, Source={RelativeSource AncestorType={x:Type vm:NutritionViewModel}}, x:DataType=vm:NutritionViewModel}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Text="Otra cantidad" Command="{Binding CustomWaterCommand}" BackgroundColor="Transparent" BorderWidth="1"
+                                BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" HeightRequest="44" />
+                        <Button Grid.Column="1" Text="Deshacer último" Command="{Binding UndoWaterCommand}" BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" HeightRequest="44" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Meals}" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MealSection">
+                        <Border Padding="16,12" StrokeShape="RoundRectangle 12">
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto,44">
+                                    <Label Text="{Binding Name}" FontSize="17" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding Kcal}" VerticalOptions="Center" />
+                                    <Button Grid.Column="2" Text="⋮" FontSize="20" Padding="0" BackgroundColor="Transparent"
+                                            TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}"
+                                            CommandParameter="{Binding .}"
+                                            Command="{Binding MealMenuCommand, Source={RelativeSource AncestorType={x:Type vm:NutritionViewModel}}, x:DataType=vm:NutritionViewModel}" />
+                                </Grid>
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}" Spacing="2">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FoodLogRow">
+                                            <Grid ColumnDefinitions="*,Auto" Padding="0,6">
+                                                <Grid.GestureRecognizers>
+                                                    <TapGestureRecognizer CommandParameter="{Binding .}"
+                                                        Command="{Binding EditLogCommand, Source={RelativeSource AncestorType={x:Type vm:NutritionViewModel}}, x:DataType=vm:NutritionViewModel}" />
+                                                </Grid.GestureRecognizers>
+                                                <VerticalStackLayout>
+                                                    <Label Text="{Binding Name}" LineBreakMode="TailTruncation" />
+                                                    <Label Text="{Binding Amount}" FontSize="12" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="1" Text="{Binding Kcal}" VerticalOptions="Center" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                                <Button Text="+ Añadir alimento" HorizontalOptions="Start" Padding="0" BackgroundColor="Transparent"
+                                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" HeightRequest="44"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding AddFoodCommand, Source={RelativeSource AncestorType={x:Type vm:NutritionViewModel}}, x:DataType=vm:NutritionViewModel}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

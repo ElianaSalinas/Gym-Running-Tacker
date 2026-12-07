@@ -1,0 +1,20 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Body.Views.CustomMeasurementPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Body.ViewModels"
+    x:DataType="vm:CustomMeasurementViewModel"
+    Title="Medida propia">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Label Text="Nombre" />
+        <Entry Text="{Binding Name}" Placeholder="Ej.: Muñeca" />
+
+        <Label Text="Qué mide" />
+        <Picker ItemsSource="{Binding KindOptions}" SelectedIndex="{Binding KindIndex}" />
+
+        <Label Text="Unidad" IsVisible="{Binding IsFree}" />
+        <Entry Text="{Binding UnitLabel}" Placeholder="Ej.: mmHg" IsVisible="{Binding IsFree}" />
+
+        <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+        <Button Text="Crear medida" Command="{Binding SaveCommand}" />
+    </VerticalStackLayout>
+</ContentPage>

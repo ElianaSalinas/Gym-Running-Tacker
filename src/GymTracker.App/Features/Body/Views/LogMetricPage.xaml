@@ -1,0 +1,29 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Body.Views.LogMetricPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Body.ViewModels"
+    x:DataType="vm:LogMetricViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="{Binding LastText}" FontSize="13" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Entry x:Name="ValueEntry" Text="{Binding ValueText}" Keyboard="Numeric" Placeholder="0" FontSize="32"
+                       ReturnCommand="{Binding SaveCommand}" />
+                <Label Grid.Column="1" Text="{Binding UnitLabel}" FontSize="24" VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="Fecha" />
+            <DatePicker Date="{Binding Date}" MaximumDate="{Binding MaxDate}" />
+            <Label Text="Hora" />
+            <TimePicker Time="{Binding Time}" />
+
+            <Label Text="Nota (opcional)" />
+            <Entry Text="{Binding Note}" Placeholder="Ej.: en ayunas" />
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+            <Button Text="Guardar" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

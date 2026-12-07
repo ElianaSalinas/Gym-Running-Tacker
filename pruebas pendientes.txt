@@ -1,0 +1,145 @@
+PRUEBAS PENDIENTES EN EL TELÉFONO
+=================================
+
+Módulo 1 — Base
+---------------
+[ ] Exportar copia (JSON): Ajustes > Exportar copia (JSON), elegir carpeta, comprobar que el archivo existe.
+[ ] Exportar CSV: Ajustes > Exportar para hojas de cálculo (CSV), comprobar que se guarda un .zip con un CSV por tabla.
+[ ] Importar copia: desinstalar la app, reinstalarla, Ajustes > Importar copia (JSON) y comprobar que vuelven los datos.
+
+Módulo 2 — Cuerpo: peso y medidas
+----------------------------------
+[ ] Ajustes: la altura tiene su propia unidad (cm o pies y pulgadas) y al cambiarla se convierte el número escrito.
+[ ] Ajustes: escribir el peso de hoy y Guardar; aparece "Último registro" debajo.
+[ ] Ajustes: cambiar peso a lb y medidas a in de forma independiente.
+[ ] Progreso: muestra peso actual, cambio vs hace 7 días, media de 7 días e IMC (si hay altura).
+[ ] Progreso > Registrar peso con otra fecha (días anteriores) y ver puntos y línea verde en el gráfico.
+[ ] Progreso > tocar una medida (p. ej. Cintura) > Añadir > guardar; vuelve con el valor.
+[ ] Historial de una medida: Borrar un registro (pide confirmar y desaparece).
+[ ] Progreso > Añadir una medida propia ("Otra unidad" pide escribir la unidad).
+[ ] Botón central "+ Registrar": Peso y Medida corporal llevan a su pantalla; Cancelar vuelve a la pestaña anterior.
+[ ] Escribir valores con coma (62,5) y con punto (62.5).
+[ ] Inicio: la tarjeta de Peso muestra el último valor y lleva a Progreso al tocarla.
+
+Módulo 3 — Ejercicios y rutinas
+-------------------------------
+[ ] Entrenar > Biblioteca: aparecen ~1.324 ejercicios la primera vez (puede tardar unos segundos).
+[ ] Buscar por texto (en inglés: "curl", "squat") y filtrar por músculo, equipo y tipo.
+[ ] Abrir un ejercicio: músculos principales/secundarios e instrucciones en español.
+[ ] Biblioteca > Nuevo: crear un ejercicio propio con músculos; aparece primero en la lista con la marca "Propio".
+[ ] Ficha de un ejercicio > ⋮ > Crear variante; Editar y Borrar solo funcionan en los propios.
+[ ] Entrenar > Nueva rutina: pide nombre y crea "Día 1".
+[ ] Rutina > Añadir día; tocar un día > Añadir ejercicio (elige desde la biblioteca y vuelve).
+[ ] Tocar un ejercicio del día: cambiar series, repeticiones mín./máx., descanso, notas; Guardar.
+[ ] Elegir una alternativa y quitarla.
+[ ] Mantener pulsado y arrastrar para reordenar días y ejercicios; el orden se conserva al volver.
+[ ] Día > ⋮ > Renombrar, Día de la semana, Borrar día.
+[ ] Rutina > ⋮ > Duplicar (copia independiente) y Borrar rutina.
+[ ] Ajustes > Licencias de datos de terceros muestra el aviso MIT del catálogo.
+
+Módulo 4 — Sesión activa y descanso
+-----------------------------------
+[ ] Entrenar > Empezar entrenamiento: aparece la lista "Rutina · Día" y "Entreno libre".
+[ ] Empezar desde un día de rutina (botón Empezar): salen sus ejercicios con las series objetivo.
+[ ] Escribir peso y reps (con coma y con punto) y tocar ✓: la fila se pinta de verde y arranca el descanso.
+[ ] Descanso: −15 s / +15 s / Saltar funcionan.
+[ ] Bloquear la pantalla durante el descanso: al terminar VIBRA y sale la notificación "Descanso terminado".
+[ ] La primera vez pide permiso de notificaciones (Android 13+). Si se niega, igual vibra.
+[ ] Tocar el número de la serie: tipo (calentamiento/drop), RIR, RPE, nota y borrar serie.
+[ ] ⋮ de un ejercicio: cambiar por la alternativa de la rutina, volver al original, cambiar por otro, ver ficha, quitar.
+[ ] "+ Añadir serie" copia el peso y las reps de la última; "Añadir ejercicio" abre la biblioteca y lo añade.
+[ ] Cerrar la app a la fuerza en mitad del entreno y abrirla: Inicio y Entrenar muestran "En curso — Continuar" y no se perdió nada.
+[ ] Terminar: avisa de las series sin marcar y muestra duración, series y volumen.
+[ ] Siguiente entreno del mismo día: la columna "Anterior" muestra las marcas de la última vez y el peso viene prellenado.
+[ ] Entrenar > Historial: lista de entrenos; abrir uno muestra sus series; ⋮ > Borrar.
+[ ] Inicio: tarjeta "Último entreno".
+[ ] "+ Registrar" > Entreno lleva a empezar el entrenamiento.
+[ ] Descartar entreno (⋮ de la sesión) lo borra a la papelera.
+
+Módulo 5 — Nutrición y agua
+---------------------------
+[ ] Nutrición: ‹ › cambian de día; tocar el título vuelve a Hoy.
+[ ] Objetivos: guardar kcal, macros y agua; la barra de kcal y las de macros cambian.
+[ ] Objetivos > Calcular sugerencia (necesita altura y peso): rellena kcal y macros.
+[ ] Objetivos: cambiar el agua a fl oz convierte los números; los botones rápidos se adaptan.
+[ ] Agua: los botones +250/+500/+750 suman; "Otra cantidad"; "Deshacer último".
+[ ] Desayuno > + Añadir alimento > Crear alimento propio con una porción ("unidad = 50 g") y registrarlo.
+[ ] Buscar el alimento creado escribiendo parte del nombre (aparece sin internet).
+[ ] Buscar en internet (p. ej. "banana", "yogur"): salen resultados de USDA (en inglés) y Open Food Facts.
+[ ] Elegir uno de internet: se guarda en el teléfono y luego aparece sin internet.
+[ ] Cambiar unidad (g, kg, porción, taza, cucharada) y ver cómo cambian las kcal antes de guardar.
+[ ] Tocar una línea del diario: cambiar cantidad o comida; ⋮ > Quitar del diario.
+[ ] ⋮ de una comida > Copiar de ayer (y desde otro día).
+[ ] Buscar con el campo vacío muestra "Frecuentes" con lo más usado.
+[ ] Editar un alimento (desde la línea > ⋮ > Editar alimento): lo ya registrado no cambia.
+[ ] "+ Registrar" > Comida abre la búsqueda en la comida que toca por la hora; > Agua suma en 2 toques y muestra el total.
+[ ] Inicio: tarjeta "Hoy" con kcal, macros y agua.
+[ ] Ajustes > Búsqueda de alimentos: guardar una clave propia de USDA (opcional).
+[ ] Ajustes > Licencias: aparecen Open Food Facts (ODbL) y USDA.
+
+Módulo 6 — Pasos (Health Connect)
+---------------------------------
+[ ] Inicio > tarjeta Pasos > Conectar: se abre el diálogo de Health Connect con pasos, distancia, calorías activas y ejercicio.
+[ ] En ese diálogo, el enlace de privacidad abre la pantalla "Privacidad" de la app.
+[ ] Tras permitir: aparecen los pasos de hoy y de los últimos días (hasta 30) sin abrir otra app.
+[ ] Caminar un rato, volver a la app y pulsar Actualizar: los pasos suben.
+[ ] Denegar el permiso: la app explica cómo darlo y deja registrar a mano.
+[ ] Tocar un día > escribir pasos a mano (distancia vacía = estimada por la altura); el día queda "a mano" y la sincronización no lo cambia.
+[ ] Tocar un día manual > "Volver a usar Health Connect".
+[ ] ⋮ > Objetivo de pasos y Unidad de distancia (km/mi).
+[ ] Racha: aparece "N días seguidos cumpliendo el objetivo".
+[ ] "+ Registrar" > Pasos abre la pantalla de pasos.
+[ ] Exportar JSON/CSV incluye DailyActivity.
+
+Módulo 7 — Dashboard y gráficos
+-------------------------------
+[ ] Inicio > tarjeta Peso: gráfico de los últimos 30 días con la media de 7 días (línea verde).
+[ ] Inicio > tarjeta "Últimos 7 días": entrenos, media de calorías y de pasos, con "% vs semana anterior" cuando hay datos de la semana anterior.
+[ ] Tocar esa tarjeta abre Gráficos. También: Progreso > "Gráficos: peso, calorías, pasos y volumen".
+[ ] Gráficos: cambiar entre Peso / Calorías / Pasos / Volumen y Semana / Mes / Año; la opción elegida lleva ✓.
+[ ] Calorías y Pasos: barras con la línea de objetivo punteada.
+[ ] Peso: puntos diarios con la media de 7 días; en Año, un punto por semana.
+[ ] Tocar o deslizar sobre el gráfico muestra la fecha y el valor arriba.
+[ ] Año: cada barra es una semana (calorías y pasos: media diaria; volumen: total).
+[ ] Con lb en Ajustes, peso y volumen salen en lb.
+[ ] Periodo sin datos: el gráfico explica qué registrar.
+[ ] Progreso > una medida (p. ej. cintura): selector Semana / Mes / Año y valor al tocar.
+[ ] Tema claro y oscuro: el gráfico se lee bien en los dos.
+
+Animaciones de ejercicios (© Gym visual, descarga en el teléfono)
+------------------------------------------------------------------
+[ ] Entrenar > Ejercicios: cada fila muestra su animación (con conexión). Al principio sale una mancuerna y luego aparece el GIF.
+[ ] Desplazar rápido la lista: cada fila muestra la animación de su ejercicio (no la de otro).
+[ ] Ficha de un ejercicio: animación grande; tocarla la pausa y la reanuda; debajo sale "© Gym visual".
+[ ] Una variante propia muestra la animación del ejercicio original; un ejercicio propio sin original muestra la mancuerna.
+[ ] Modo avión: las animaciones ya vistas siguen saliendo; las otras muestran la mancuerna.
+[ ] Ajustes > Animaciones de ejercicios > Descargar todas: barra de progreso, se puede cancelar; con solo datos móviles pide confirmación.
+[ ] Ajustes > Borrar animaciones descargadas: el contador vuelve a 0.
+[ ] Ajustes > Licencias: aparece la atribución de Gym visual.
+
+Estética rosa, logo y splash
+----------------------------
+[ ] Icono nuevo en el escritorio del teléfono: fondo rosa con mancuerna y ruta blancas.
+[ ] Al abrir la app sale el splash rosa con el logo.
+[ ] Ajustes > Tema: claro (fondo blanco) y oscuro (fondo negro); botones, barras y gráficos en rosa en los dos.
+[ ] Textos rosa legibles sobre blanco y sobre negro.
+
+Módulo 8 — Running (GPS)
+------------------------
+[ ] Entrenar > "Correr (GPS)" > Empezar carrera: pide permiso de ubicación y de actividad física; aparece la notificación "Carrera en curso".
+[ ] Al aire libre: "GPS listo ±N m" en unos segundos; suben tiempo y km; el ritmo actual aparece al moverse.
+[ ] Bloquear la pantalla 2-3 min corriendo/caminando: al volver, la ruta y los km siguen sumando.
+[ ] Pasos y cadencia (ppm) suben durante la carrera.
+[ ] Pausar: el tiempo se congela; Reanudar: la ruta sigue sin una línea recta desde donde pausaste.
+[ ] Pararse en un semáforo sin pausar: el tiempo total sigue pero el ritmo medio no empeora (pausa automática).
+[ ] Cerrar la app a la fuerza durante la carrera y abrirla: Inicio muestra "Carrera en curso" y se puede continuar.
+[ ] Terminar: resumen con ruta, distancia, tiempo, ritmo medio, desnivel, pasos, cadencia y parciales por km.
+[ ] Compartir imagen: sale un PNG con la forma de la ruta en rosa y las cifras; se puede mandar por WhatsApp/Instagram.
+[ ] Guardar imagen en el teléfono.
+[ ] Con millas en Ajustes de pasos (⋮ > Unidad de distancia): todo sale en mi y /mi.
+[ ] Historial en Correr; tocar una carrera abre su resumen; Borrar la manda a la papelera.
+[ ] Inicio > "Últimos 7 días" muestra los km corridos; Gráficos > Correr muestra km por día/semana.
+[ ] "+ Registrar" > Carrera abre Correr.
+[ ] Exportar JSON incluye RunSession y RunPoint.
+
+Cuando se prueben, marcar con [x] y anotar la fecha.

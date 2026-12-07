@@ -1,0 +1,52 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.ExerciseLibraryPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    xmlns:core="clr-namespace:GymTracker.Core.Abstractions;assembly=GymTracker.Core"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:ExerciseLibraryViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nuevo" Command="{Binding NewCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="16,8" RowSpacing="6">
+        <SearchBar Text="{Binding SearchText}" Placeholder="Buscar (en inglés: press, squat, curl…)" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Picker Title="Músculo" ItemsSource="{Binding MuscleOptions}" SelectedIndex="{Binding MuscleIndex}" />
+            <Picker Grid.Column="1" Title="Equipo" ItemsSource="{Binding EquipmentOptions}" SelectedIndex="{Binding EquipmentIndex}" />
+            <Picker Grid.Column="2" Title="Tipo" ItemsSource="{Binding TypeOptions}" SelectedIndex="{Binding TypeIndex}" />
+        </Grid>
+        <Label Grid.Row="2" Text="{Binding Count}" FontSize="12" />
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Results}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="core:ExerciseSummary">
+                    <Grid ColumnDefinitions="72,*" ColumnSpacing="12" Padding="4,8" MinimumHeightRequest="80">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}"
+                                Command="{Binding SelectCommand, Source={RelativeSource AncestorType={x:Type vm:ExerciseLibraryViewModel}}, x:DataType=vm:ExerciseLibraryViewModel}" />
+                        </Grid.GestureRecognizers>
+                        <Border StrokeShape="RoundRectangle 9" StrokeThickness="0" VerticalOptions="Center" InputTransparent="True">
+                            <controls:ExerciseAnimation MediaId="{Binding MediaId}" Size="72" />
+                        </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="{Binding Name}" FontSize="16" />
+                        <Label FontSize="12">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding PrimaryMuscles}" />
+                                    <Span Text=" · " />
+                                    <Span Text="{Binding Equipment}" />
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <Label Text="Propio" FontSize="11" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" IsVisible="{Binding IsCustom}" />
+                    </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="4" Text="{Binding Attribution}" FontSize="11" HorizontalOptions="Center" />
+    </Grid>
+</ContentPage>

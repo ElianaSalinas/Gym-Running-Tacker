@@ -1,0 +1,60 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.WorkoutHomePage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    x:DataType="vm:WorkoutHomeViewModel"
+    Title="Entrenar">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Historial" Command="{Binding HistoryCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20,12" RowSpacing="12">
+        <VerticalStackLayout Spacing="6">
+            <Border Padding="14" StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                    BackgroundColor="{AppThemeBinding Light=#FCE4EC, Dark=#3D1A2A}"
+                    IsVisible="{Binding ActiveSession, Converter={StaticResource IsNotNullConverter}}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding StartCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding ActiveSession}" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Continuar ›" VerticalOptions="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                </Grid>
+            </Border>
+            <Button Text="Empezar entrenamiento" Command="{Binding StartCommand}" FontSize="16" HeightRequest="52"
+                    IsVisible="{Binding ActiveSession, Converter={StaticResource IsNullConverter}}" />
+            <Button Text="Correr (GPS)" Command="{Binding RunCommand}" FontSize="16" HeightRequest="52"
+                    BackgroundColor="Transparent" BorderWidth="1"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            <Label Text="Mis rutinas" Margin="0,8,0,0" FontSize="22" FontFamily="OpenSansSemibold" />
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+            <Label Text="Aún no tienes rutinas. Crea una y añade sus días y ejercicios, o haz un entreno libre."
+                   IsVisible="{Binding IsEmpty}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Routines}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:RoutineRow">
+                    <Border Padding="16" Margin="0,0,0,10" StrokeShape="RoundRectangle 12">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}"
+                                Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:WorkoutHomeViewModel}}, x:DataType=vm:WorkoutHomeViewModel}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Name}" FontSize="18" FontFamily="OpenSansSemibold" />
+                            <Label Text="{Binding Info}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Text="Nueva rutina" Command="{Binding NewRoutineCommand}" />
+            <Button Grid.Column="1" Text="Biblioteca" Command="{Binding LibraryCommand}"
+                    BackgroundColor="Transparent" BorderWidth="1" BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+        </Grid>
+    </Grid>
+</ContentPage>

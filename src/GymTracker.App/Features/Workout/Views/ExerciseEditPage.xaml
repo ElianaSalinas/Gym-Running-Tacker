@@ -1,0 +1,51 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.ExerciseEditPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    xmlns:entities="clr-namespace:GymTracker.Core.Entities;assembly=GymTracker.Core"
+    x:DataType="vm:ExerciseEditViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8">
+            <Label Text="Nombre" />
+            <Entry Text="{Binding Name}" Placeholder="Ej.: Press inclinado en máquina" />
+
+            <Label Text="Tipo" />
+            <Picker ItemsSource="{Binding TypeOptions}" SelectedIndex="{Binding TypeIndex}" Title="Tipo" />
+
+            <Label Text="Equipo" />
+            <Picker ItemsSource="{Binding EquipmentOptions}" SelectedIndex="{Binding EquipmentIndex}" Title="Equipo" />
+            <Entry Text="{Binding NewEquipment}" Placeholder="Escribe el equipo" IsVisible="{Binding IsOtherEquipment}" />
+
+            <Label Text="Músculos principales (toca para marcar)" Margin="0,8,0,0" />
+            <CollectionView ItemsSource="{Binding Muscles}" SelectionMode="Multiple" SelectedItems="{Binding PrimarySelected}" HeightRequest="220">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:MuscleGroup">
+                        <Label Text="{Binding Name}" Padding="8,12" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Músculos secundarios (opcional)" Margin="0,8,0,0" />
+            <CollectionView ItemsSource="{Binding Muscles}" SelectionMode="Multiple" SelectedItems="{Binding SecondarySelected}" HeightRequest="220">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="2" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="entities:MuscleGroup">
+                        <Label Text="{Binding Name}" Padding="8,12" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Instrucciones (opcional, un paso por línea)" Margin="0,8,0,0" />
+            <Editor Text="{Binding Instructions}" AutoSize="TextChanges" MinimumHeightRequest="100" />
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+            <Button Text="Guardar" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

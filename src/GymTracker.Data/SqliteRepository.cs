@@ -10,10 +10,10 @@ namespace GymTracker.Data;
 /// </summary>
 public class SqliteRepository<T> : IRepository<T> where T : EntityBase, new()
 {
-    private static readonly string Table = typeof(T).Name;
+    protected static readonly string Table = typeof(T).Name;
 
-    private readonly AppDatabase _db;
-    private readonly IClock _clock;
+    protected readonly AppDatabase _db;
+    protected readonly IClock _clock;
 
     public SqliteRepository(AppDatabase db, IClock clock)
     {
@@ -42,29 +42,13 @@ public class SqliteRepository<T> : IRepository<T> where T : EntityBase, new()
     public Task<Result<T>> SaveAsync(T entity) => Run(async c =>
     {
         var now = _clock.UtcNow;
-        await c.RunInTransactionAsync(db =>
-        {
-            var existing = db.Find<T>(entity.Id);
-            entity.UpdatedAt = now;
-            if (existing is null)
-            {
-                entity.CreatedAt = now;
-                db.Insert(entity);
-                Log(db, entity.Id, ChangeOp.Insert, now);
-            }
-            else
-            {
-                entity.CreatedAt = existing.CreatedAt;
-                db.Update(entity);
-                Log(db, entity.Id, ChangeOp.Update, now);
-            }
-        });
+        await c.RunInTransactionAsync(db => Upsert(db, entity, now));
         return Result<T>.Ok(entity);
     });
 
-    public Task<Result> DeleteAsync(Guid id) => SetDeleted(id, deleted: true);
+    public virtual Task<Result> DeleteAsync(Guid id) => SetDeleted(id, deleted: true);
 
-    public Task<Result> RestoreAsync(Guid id) => SetDeleted(id, deleted: false);
+    public virtual Task<Result> RestoreAsync(Guid id) => SetDeleted(id, deleted: false);
 
     public Task<Result<int>> PurgeTrashAsync() => Run(async c =>
     {
@@ -77,7 +61,7 @@ public class SqliteRepository<T> : IRepository<T> where T : EntityBase, new()
             foreach (var row in expired)
             {
                 db.Delete<T>(row.Id);
-                Log(db, row.Id, ChangeOp.Purge, now);
+                LogChange(db, Table, row.Id, ChangeOp.Purge, now);
             }
             purged = expired.Count;
         });
@@ -88,29 +72,51 @@ public class SqliteRepository<T> : IRepository<T> where T : EntityBase, new()
     {
         var now = _clock.UtcNow;
         var found = false;
-        await c.RunInTransactionAsync(db =>
-        {
-            var row = db.Find<T>(id);
-            if (row is null) return;
-            found = true;
-            row.DeletedAt = deleted ? now : null;
-            row.UpdatedAt = now;
-            db.Update(row);
-            Log(db, id, deleted ? ChangeOp.Delete : ChangeOp.Restore, now);
-        });
+        await c.RunInTransactionAsync(db => found = MarkDeleted<T>(db, id, deleted, now));
         return found ? Result.Ok() : Result.Fail($"{Table} {id} no existe");
     });
 
-    private static void Log(SQLiteConnection db, Guid rowId, ChangeOp op, DateTime at) =>
-        db.Insert(new ChangeLogEntry { TableName = Table, RowId = rowId, Op = op, ChangedAt = at });
+    /// <summary>Inserta o actualiza una fila dentro de una transacción abierta, conservando CreatedAt.</summary>
+    protected static void Upsert<TRow>(SQLiteConnection db, TRow entity, DateTime now) where TRow : EntityBase, new()
+    {
+        var existing = db.Find<TRow>(entity.Id);
+        entity.UpdatedAt = now;
+        if (existing is null)
+        {
+            entity.CreatedAt = now;
+            db.Insert(entity);
+            LogChange(db, typeof(TRow).Name, entity.Id, ChangeOp.Insert, now);
+        }
+        else
+        {
+            entity.CreatedAt = existing.CreatedAt;
+            db.Update(entity);
+            LogChange(db, typeof(TRow).Name, entity.Id, ChangeOp.Update, now);
+        }
+    }
 
-    private async Task<Result> Run(Func<SQLiteAsyncConnection, Task<Result>> action)
+    /// <summary>Borra (a la papelera) o restaura una fila dentro de una transacción abierta.</summary>
+    protected static bool MarkDeleted<TRow>(SQLiteConnection db, Guid id, bool deleted, DateTime now) where TRow : EntityBase, new()
+    {
+        var row = db.Find<TRow>(id);
+        if (row is null) return false;
+        row.DeletedAt = deleted ? now : null;
+        row.UpdatedAt = now;
+        db.Update(row);
+        LogChange(db, typeof(TRow).Name, id, deleted ? ChangeOp.Delete : ChangeOp.Restore, now);
+        return true;
+    }
+
+    protected static void LogChange(SQLiteConnection db, string table, Guid rowId, ChangeOp op, DateTime at) =>
+        db.Insert(new ChangeLogEntry { TableName = table, RowId = rowId, Op = op, ChangedAt = at });
+
+    protected async Task<Result> Run(Func<SQLiteAsyncConnection, Task<Result>> action)
     {
         try { return await action(await _db.GetConnectionAsync()); }
         catch (Exception ex) { return Result.Fail(ex.Message); }
     }
 
-    private async Task<Result<TValue>> Run<TValue>(Func<SQLiteAsyncConnection, Task<Result<TValue>>> action)
+    protected async Task<Result<TValue>> Run<TValue>(Func<SQLiteAsyncConnection, Task<Result<TValue>>> action)
     {
         try { return await action(await _db.GetConnectionAsync()); }
         catch (Exception ex) { return Result<TValue>.Fail(ex.Message); }

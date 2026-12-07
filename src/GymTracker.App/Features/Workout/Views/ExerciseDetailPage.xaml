@@ -1,0 +1,47 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.ExerciseDetailPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:ExerciseDetailViewModel"
+    Title="Ejercicio">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Crear variante" Command="{Binding VariantCommand}" Order="Secondary" />
+        <ToolbarItem Text="Editar" Command="{Binding EditCommand}" Order="Secondary" />
+        <ToolbarItem Text="Borrar" Command="{Binding DeleteCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center"
+                                 IsVisible="{Binding MediaId, Converter={StaticResource IsStringNotNullOrEmptyConverter}}">
+                <Border StrokeShape="RoundRectangle 12" StrokeThickness="0">
+                    <controls:ExerciseAnimation MediaId="{Binding MediaId}" Size="240" TapToPause="True" />
+                </Border>
+                <Label Text="Toca la animación para pausarla" FontSize="11" HorizontalOptions="Center" />
+                <Label Text="{Binding Attribution}" FontSize="11" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+            <Label Text="{Binding Name}" FontSize="24" FontFamily="OpenSansSemibold" />
+            <Label Text="{Binding Info}" />
+            <Label Text="{Binding Parent}" FontSize="13" IsVisible="{Binding Parent, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+            <Label Text="Ejercicio propio: puedes editarlo o borrarlo desde el menú ⋮." FontSize="12" IsVisible="{Binding IsCustom}" />
+
+            <Label Text="Músculos principales" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+            <Label Text="{Binding Primary}" />
+            <Label Text="Secundarios" FontFamily="OpenSansSemibold" IsVisible="{Binding Secondary, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+            <Label Text="{Binding Secondary}" IsVisible="{Binding Secondary, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+
+            <Label Text="Cómo se hace" FontFamily="OpenSansSemibold" Margin="0,8,0,0" IsVisible="{Binding HasSteps}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Steps}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:InstructionStep">
+                        <Grid ColumnDefinitions="28,*">
+                            <Label Text="{Binding Number, StringFormat='{0}.'}" FontFamily="OpenSansSemibold" />
+                            <Label Grid.Column="1" Text="{Binding Text}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,15 +1,19 @@
 <Shell
     x:Class="GymTracker.App.AppShell"
     xmlns:dashboard="clr-namespace:GymTracker.App.Features.Dashboard.Views"
-    xmlns:shared="clr-namespace:GymTracker.App.Features.Shared"
+    xmlns:body="clr-namespace:GymTracker.App.Features.Body.Views"
+    xmlns:register="clr-namespace:GymTracker.App.Features.Register"
+    xmlns:nutrition="clr-namespace:GymTracker.App.Features.Nutrition.Views"
+    xmlns:workout="clr-namespace:GymTracker.App.Features.Workout.Views"
     Title="Gym Running Tracker">
 
-    <!-- 4 pestañas (sección 8 del plan). El botón central "Registrar" llega con el módulo 2. -->
+    <!-- 4 pestañas + "Registrar" en el centro (sección 8 del plan). -->
     <TabBar>
         <ShellContent Title="Inicio" Route="home" ContentTemplate="{DataTemplate dashboard:HomePage}" />
-        <ShellContent Title="Entrenar" Route="workout" ContentTemplate="{DataTemplate shared:WorkoutPage}" />
-        <ShellContent Title="Nutrición" Route="nutrition" ContentTemplate="{DataTemplate shared:NutritionPage}" />
-        <ShellContent Title="Progreso" Route="progress" ContentTemplate="{DataTemplate shared:ProgressPage}" />
+        <ShellContent Title="Entrenar" Route="workout" ContentTemplate="{DataTemplate workout:WorkoutHomePage}" />
+        <ShellContent Title="+ Registrar" Route="register" ContentTemplate="{DataTemplate register:RegisterPage}" />
+        <ShellContent Title="Nutrición" Route="nutrition" ContentTemplate="{DataTemplate nutrition:NutritionPage}" />
+        <ShellContent Title="Progreso" Route="progress" ContentTemplate="{DataTemplate body:BodyPage}" />
     </TabBar>
 
 </Shell>

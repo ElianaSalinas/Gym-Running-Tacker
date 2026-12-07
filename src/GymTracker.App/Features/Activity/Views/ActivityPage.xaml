@@ -1,0 +1,60 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Activity.Views.ActivityPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Activity.ViewModels"
+    x:DataType="vm:ActivityViewModel"
+    Title="Pasos">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Actualizar" Command="{Binding RefreshNowCommand}" />
+        <ToolbarItem Text="Objetivo de pasos" Command="{Binding GoalCommand}" Order="Secondary" />
+        <ToolbarItem Text="Unidad de distancia" Command="{Binding UnitCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,8,16,24" Spacing="12">
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Hoy" FontSize="15" />
+                    <Label Text="{Binding StepsText}" FontSize="40" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding GoalText}" />
+                    <ProgressBar Progress="{Binding Progress}" ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" Margin="0,6" />
+                    <Label Text="{Binding DistanceText}" />
+                    <Label Text="{Binding KcalText}" FontSize="13" />
+                    <Label Text="{Binding MinutesText}" FontSize="13" />
+                    <Label Text="{Binding StreakText}" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                           IsVisible="{Binding StreakText, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                    <Label Text="{Binding SourceText}" FontSize="12" Margin="0,4,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="24" />
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Border Padding="14" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding StatusText}" FontSize="13" />
+                    <Button Text="{Binding StatusAction}" Command="{Binding StatusActionCommand}" IsVisible="{Binding HasStatusAction}" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Últimos 14 días" FontSize="17" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+            <Label Text="Toca un día para escribir los pasos a mano." FontSize="12" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Days}" Spacing="2">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:StepDayRow">
+                        <Grid ColumnDefinitions="90,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10" Padding="0,8">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer CommandParameter="{Binding .}"
+                                    Command="{Binding EditDayCommand, Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, x:DataType=vm:ActivityViewModel}" />
+                            </Grid.GestureRecognizers>
+                            <Label Text="{Binding Label}" VerticalOptions="Center" />
+                            <ProgressBar Grid.Column="1" Progress="{Binding Progress}" ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="{Binding Steps}" FontFamily="OpenSansSemibold" HorizontalTextAlignment="End" WidthRequest="70" />
+                            <Label Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding Detail}" FontSize="11" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

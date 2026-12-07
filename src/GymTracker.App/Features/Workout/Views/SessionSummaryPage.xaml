@@ -1,0 +1,42 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.SessionSummaryPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    x:DataType="vm:SessionSummaryViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Borrar entrenamiento" Command="{Binding DeleteCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,12" Spacing="6">
+            <Label Text="{Binding When}" FontSize="15" FontFamily="OpenSansSemibold" />
+            <Label Text="{Binding Info}" />
+            <Label Text="{Binding Notes}" FontAttributes="Italic" IsVisible="{Binding Notes, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Exercises}" Spacing="10" Margin="0,8,0,0">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SessionExerciseBlock">
+                        <Border Padding="14" StrokeShape="RoundRectangle 10">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding Name}" FontSize="16" FontFamily="OpenSansSemibold" />
+                                <Label Text="{Binding Subtitle}" FontSize="12" IsVisible="{Binding Subtitle, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Sets}" Spacing="2">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:SessionSetLine">
+                                            <Grid ColumnDefinitions="28,*">
+                                                <Label Text="{Binding Label}" FontFamily="OpenSansSemibold" />
+                                                <Label Grid.Column="1" Text="{Binding Text}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

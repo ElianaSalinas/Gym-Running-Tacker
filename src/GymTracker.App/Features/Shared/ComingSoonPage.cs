@@ -19,12 +19,3 @@ public abstract class ComingSoonPage : ContentPage
         };
     }
 }
-
-public sealed class WorkoutPage() : ComingSoonPage("Entrenar",
-    "Aquí estarán tus rutinas, la sesión activa y el historial. Llega en los módulos 3 y 4.");
-
-public sealed class NutritionPage() : ComingSoonPage("Nutrición",
-    "Aquí estará tu diario de comidas y el agua. Llega en el módulo 5.");
-
-public sealed class ProgressPage() : ComingSoonPage("Progreso",
-    "Aquí verás tu peso, medidas y gráficos. Llega en los módulos 2 y 7.");

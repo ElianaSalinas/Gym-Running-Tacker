@@ -1,0 +1,55 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Nutrition.Views.NutritionGoalsPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Nutrition.ViewModels"
+    x:DataType="vm:NutritionGoalsViewModel"
+    Title="Objetivos diarios">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,12" Spacing="8">
+            <Label Text="Comida" FontSize="17" FontFamily="OpenSansSemibold" />
+            <Grid ColumnDefinitions="*,120" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="12">
+                <Label Text="Kcal" Grid.Row="0" VerticalOptions="Center" />
+                <Entry Text="{Binding Kcal}" Grid.Row="0" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Proteína (g)" Grid.Row="1" VerticalOptions="Center" />
+                <Entry Text="{Binding Protein}" Grid.Row="1" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Carbohidratos (g)" Grid.Row="2" VerticalOptions="Center" />
+                <Entry Text="{Binding Carbs}" Grid.Row="2" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Text="Grasa (g)" Grid.Row="3" VerticalOptions="Center" />
+                <Entry Text="{Binding Fat}" Grid.Row="3" Grid.Column="1" Keyboard="Numeric" HorizontalTextAlignment="End" />
+            </Grid>
+            <Label Text="{Binding MacroCheck}" FontSize="12" />
+
+            <Border Padding="14" StrokeShape="RoundRectangle 12" Margin="0,8,0,0">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Sugerencia según tus datos" FontFamily="OpenSansSemibold" />
+                    <Picker ItemsSource="{Binding SexOptions}" SelectedIndex="{Binding SexIndex}" Title="Sexo (para la fórmula)" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Text="Fecha de nacimiento" VerticalOptions="Center" />
+                        <DatePicker Grid.Column="1" Date="{Binding BirthDate}" Format="d MMM yyyy" />
+                    </Grid>
+                    <Picker ItemsSource="{Binding ActivityOptions}" SelectedIndex="{Binding ActivityIndex}" Title="Actividad" />
+                    <Button Text="Calcular sugerencia" Command="{Binding SuggestCommand}" BackgroundColor="Transparent" BorderWidth="1"
+                            BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    <Label Text="{Binding SuggestionInfo}" FontSize="12" IsVisible="{Binding SuggestionInfo, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Agua" FontSize="17" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+            <Picker ItemsSource="{Binding WaterUnitOptions}" SelectedIndex="{Binding WaterUnitIndex}" Title="Unidad del agua" />
+            <Grid ColumnDefinitions="*,120,Auto" ColumnSpacing="8">
+                <Label Text="Objetivo diario" VerticalOptions="Center" />
+                <Entry Grid.Column="1" Text="{Binding Water}" Keyboard="Numeric" HorizontalTextAlignment="End" />
+                <Label Grid.Column="2" Text="{Binding WaterUnitLabel}" VerticalOptions="Center" />
+            </Grid>
+            <Label Text="Botones rápidos (hasta 4, separados por comas)" FontSize="13" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry Text="{Binding QuickWater}" Placeholder="250, 500, 750" />
+                <Label Grid.Column="1" Text="{Binding WaterUnitLabel}" VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="Los objetivos rigen desde hoy; los días anteriores conservan los que tenían." FontSize="12" Margin="0,8,0,0" />
+            <Label Text="{Binding Status}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Status, Converter={StaticResource IsNotNullConverter}}" />
+            <Button Text="Guardar" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

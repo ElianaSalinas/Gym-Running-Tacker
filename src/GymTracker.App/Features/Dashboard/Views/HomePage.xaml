@@ -1,6 +1,7 @@
 <ContentPage
     x:Class="GymTracker.App.Features.Dashboard.Views.HomePage"
     xmlns:vm="clr-namespace:GymTracker.App.Features.Dashboard.ViewModels"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
     x:DataType="vm:HomeViewModel"
     Title="Inicio">
 
@@ -12,20 +13,106 @@
         <VerticalStackLayout Padding="20" Spacing="16">
             <Label Text="{Binding Greeting}" FontSize="28" FontFamily="OpenSansSemibold" />
 
-            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                   IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Border Padding="14" StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                    BackgroundColor="{AppThemeBinding Light=#FCE4EC, Dark=#3D1A2A}"
+                    IsVisible="{Binding ActiveSession, Converter={StaticResource IsNotNullConverter}}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenWorkoutCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding ActiveSession}" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Continuar ›" VerticalOptions="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                </Grid>
+            </Border>
+
+            <Border Padding="14" StrokeShape="RoundRectangle 12" StrokeThickness="0" IsVisible="{Binding HasActiveRun}"
+                    BackgroundColor="{AppThemeBinding Light=#FCE4EC, Dark=#3D1A2A}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenRunCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Carrera en curso" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Continuar ›" VerticalOptions="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                </Grid>
+            </Border>
 
             <Border Padding="16" StrokeShape="RoundRectangle 12" IsVisible="{Binding HasProfile, Converter={StaticResource InvertedBoolConverter}}">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Empieza por tu perfil" FontSize="18" FontFamily="OpenSansSemibold" />
-                    <Label Text="Tu nombre, altura y si prefieres kg/cm o lb/in. Todo se guarda solo en este teléfono, cifrado." />
+                    <Label Text="Tu nombre, altura, peso y las unidades que prefieres. Todo se guarda solo en este teléfono, cifrado." />
                     <Button Text="Completar perfil" Command="{Binding OpenSettingsCommand}" HorizontalOptions="Start" />
                 </VerticalStackLayout>
             </Border>
 
             <Border Padding="16" StrokeShape="RoundRectangle 12">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Resumen de hoy" FontSize="18" FontFamily="OpenSansSemibold" />
-                    <Label Text="Aquí verás pasos, calorías, macros, agua, entreno y peso a medida que se construyan los módulos." />
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenProgressCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Peso" FontSize="18" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding Weight.Current}" FontSize="26" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding Weight.Change}" />
+                    <controls:PeriodChart HeightRequest="150" InputTransparent="True" Margin="0,6,0,0"
+                                          Points="{Binding Weight.Last30}" Trend="{Binding Weight.Trend30}"
+                                          From="{Binding Weight.From30}" To="{Binding Weight.To30}" Unit="{Binding WeightUnit}"
+                                          EmptyText="Sin pesajes en los últimos 30 días"
+                                          IsVisible="{Binding Weight.HasData}" />
+                    <Label Text="Últimos 30 días · línea rosa: media de 7 días. Toca para ver más" FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenChartsCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Últimos 7 días" FontSize="18" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding WeekWorkouts}" />
+                    <Label Text="{Binding WeekKcal}" />
+                    <Label Text="{Binding WeekSteps}" />
+                    <Label Text="{Binding WeekRuns}" />
+                    <Label Text="Toca para ver los gráficos" FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenWorkoutCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Último entreno" FontSize="18" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding LastWorkout}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenActivityCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Pasos" FontSize="18" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding TodaySteps}" FontSize="20" FontFamily="OpenSansSemibold" />
+                    <ProgressBar Progress="{Binding TodayStepsProgress}" ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    <Label Text="{Binding TodayStepsDetail}" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenNutritionCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Hoy" FontSize="18" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding TodayKcal}" FontSize="20" FontFamily="OpenSansSemibold" />
+                    <ProgressBar Progress="{Binding TodayKcalProgress}" ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    <Label Text="{Binding TodayMacros}" FontSize="13" />
+                    <Label Text="{Binding TodayWater}" FontSize="13" Margin="0,4,0,0" />
+                    <ProgressBar Progress="{Binding TodayWaterProgress}" ProgressColor="#3B82F6" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>

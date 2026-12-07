@@ -1,0 +1,44 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.RoutineExercisePage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    x:DataType="vm:RoutineExerciseViewModel"
+    Title="Objetivo">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="{Binding Name}" FontSize="20" FontFamily="OpenSansSemibold" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{Binding Sets, StringFormat='Series: {0}'}" FontSize="16" VerticalOptions="Center" />
+                <Stepper Grid.Column="1" Value="{Binding Sets}" Minimum="1" Maximum="20" Increment="1" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{Binding RepsMin, StringFormat='Repeticiones mínimas: {0}'}" FontSize="16" VerticalOptions="Center" />
+                <Stepper Grid.Column="1" Value="{Binding RepsMin}" Minimum="1" Maximum="100" Increment="1" />
+            </Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{Binding RepsMax, StringFormat='Repeticiones máximas: {0}'}" FontSize="16" VerticalOptions="Center" />
+                <Stepper Grid.Column="1" Value="{Binding RepsMax}" Minimum="1" Maximum="100" Increment="1" />
+            </Grid>
+
+            <Label Text="Descanso entre series" />
+            <Picker ItemsSource="{Binding RestOptions}" SelectedIndex="{Binding RestIndex}" Title="Descanso" />
+
+            <Label Text="Alternativa (si la máquina está ocupada)" Margin="0,8,0,0" />
+            <Label Text="{Binding Alternative}" FontFamily="OpenSansSemibold" IsVisible="{Binding HasAlternative}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Button Text="Elegir alternativa" Command="{Binding ChooseAlternativeCommand}" />
+                <Button Grid.Column="1" Text="Quitar" Command="{Binding ClearAlternativeCommand}" IsVisible="{Binding HasAlternative}"
+                        BackgroundColor="Transparent" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+            </Grid>
+
+            <Label Text="Notas" />
+            <Editor Text="{Binding Notes}" AutoSize="TextChanges" Placeholder="Ej.: agarre cerrado, asiento en 4" />
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+            <Button Text="Guardar" Command="{Binding SaveCommand}" />
+            <Button Text="Quitar de este día" Command="{Binding RemoveCommand}" BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

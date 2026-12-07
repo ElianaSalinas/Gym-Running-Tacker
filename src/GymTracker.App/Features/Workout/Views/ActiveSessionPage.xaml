@@ -1,0 +1,121 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Workout.Views.ActiveSessionPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Workout.ViewModels"
+    x:DataType="vm:ActiveSessionViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Terminar" Command="{Binding FinishCommand}" />
+        <ToolbarItem Text="Notas del entreno" Command="{Binding NotesCommand}" Order="Secondary" />
+        <ToolbarItem Text="Descartar entreno" Command="{Binding DiscardCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Padding="12,8" RowSpacing="8">
+        <VerticalStackLayout Spacing="2" Padding="8,0">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding Elapsed}" FontSize="28" FontFamily="OpenSansSemibold" />
+                <Label Grid.Column="1" Text="{Binding Totals}" VerticalOptions="Center" />
+            </Grid>
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+            <Label Text="Entreno libre: añade ejercicios con el botón de abajo." IsVisible="{Binding IsEmpty}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Groups}" IsGrouped="True" SelectionMode="None">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="vm:ExerciseGroup">
+                    <VerticalStackLayout Padding="8,16,8,4" Spacing="2">
+                        <Grid ColumnDefinitions="*,44">
+                            <Label Text="{Binding Name}" FontSize="17" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="⋮" FontSize="20" Padding="0" BackgroundColor="Transparent"
+                                    TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray200}}"
+                                    CommandParameter="{Binding .}"
+                                    Command="{Binding ExerciseMenuCommand, Source={RelativeSource AncestorType={x:Type vm:ActiveSessionViewModel}}, x:DataType=vm:ActiveSessionViewModel}" />
+                        </Grid>
+                        <Label Text="{Binding Subtitle}" FontSize="12" />
+                        <Grid ColumnDefinitions="40,*,84,64,52" ColumnSpacing="6" Margin="0,6,0,0">
+                            <Label Text="Serie" FontSize="11" />
+                            <Label Grid.Column="1" Text="Anterior" FontSize="11" />
+                            <Label Grid.Column="2" Text="Peso" FontSize="11" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="3" Text="Reps" FontSize="11" HorizontalTextAlignment="Center" />
+                            <Label Grid.Column="4" Text="Hecha" FontSize="11" HorizontalTextAlignment="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SetRow">
+                    <Grid ColumnDefinitions="40,*,84,64,52" ColumnSpacing="6" Padding="8,3">
+                        <Grid.Triggers>
+                            <DataTrigger TargetType="Grid" Binding="{Binding IsDone}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FCE4EC, Dark=#3D1A2A}" />
+                            </DataTrigger>
+                        </Grid.Triggers>
+                        <Border StrokeShape="RoundRectangle 8" StrokeThickness="0" HeightRequest="36" WidthRequest="36"
+                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray600}}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer CommandParameter="{Binding .}"
+                                    Command="{Binding SetMenuCommand, Source={RelativeSource AncestorType={x:Type vm:ActiveSessionViewModel}}, x:DataType=vm:ActiveSessionViewModel}" />
+                            </Border.GestureRecognizers>
+                            <Label Text="{Binding Label}" FontFamily="OpenSansSemibold" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="{Binding Previous}" FontSize="13" />
+                            <Label Text="{Binding Extra}" FontSize="11" IsVisible="{Binding Extra, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                        </VerticalStackLayout>
+                        <Entry Grid.Column="2" Text="{Binding WeightText}" Keyboard="Numeric" HorizontalTextAlignment="Center" Placeholder="—" />
+                        <Entry Grid.Column="3" Text="{Binding RepsText}" Keyboard="Numeric" HorizontalTextAlignment="Center" Placeholder="—" />
+                        <Button Grid.Column="4" Text="✓" FontSize="18" Padding="0" HeightRequest="40" CornerRadius="8"
+                                BackgroundColor="Transparent" BorderWidth="1"
+                                BorderColor="{AppThemeBinding Light={StaticResource Gray400}, Dark={StaticResource Gray400}}"
+                                TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"
+                                CommandParameter="{Binding .}"
+                                Command="{Binding ToggleDoneCommand, Source={RelativeSource AncestorType={x:Type vm:ActiveSessionViewModel}}, x:DataType=vm:ActiveSessionViewModel}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsDone}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                    <Setter Property="TextColor" Value="{AppThemeBinding Light=White, Dark={StaticResource PrimaryDarkText}}" />
+                                    <Setter Property="BorderWidth" Value="0" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.GroupFooterTemplate>
+                <DataTemplate x:DataType="vm:ExerciseGroup">
+                    <Button Text="+ Añadir serie" Margin="8,4,8,8" HeightRequest="38" Padding="0" FontSize="13"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                            CommandParameter="{Binding .}"
+                            Command="{Binding AddSetCommand, Source={RelativeSource AncestorType={x:Type vm:ActiveSessionViewModel}}, x:DataType=vm:ActiveSessionViewModel}" />
+                </DataTemplate>
+            </CollectionView.GroupFooterTemplate>
+        </CollectionView>
+
+        <Border Grid.Row="2" IsVisible="{Binding IsResting}" Padding="14,10" StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light=#FCE4EC, Dark=#3D1A2A}">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label Text="Descanso" FontSize="12" />
+                    <Label Text="{Binding RestText}" FontSize="26" FontFamily="OpenSansSemibold" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="−15 s" Command="{Binding AdjustRestCommand}" CommandParameter="-15" Padding="10,0" />
+                <Button Grid.Column="2" Text="+15 s" Command="{Binding AdjustRestCommand}" CommandParameter="15" Padding="10,0" />
+                <Button Grid.Column="3" Text="Saltar" Command="{Binding SkipRestCommand}" Padding="10,0"
+                        BackgroundColor="Transparent" BorderWidth="1"
+                        BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Text="Añadir ejercicio" Command="{Binding AddExerciseCommand}"
+                    BackgroundColor="Transparent" BorderWidth="1"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            <Button Grid.Column="1" Text="Terminar" Command="{Binding FinishCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

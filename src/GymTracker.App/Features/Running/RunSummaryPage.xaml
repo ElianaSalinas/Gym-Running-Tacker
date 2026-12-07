@@ -1,0 +1,65 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Running.RunSummaryPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Running"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:RunSummaryViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Borrar" Command="{Binding DeleteCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="{Binding When}" FontSize="13" />
+            <Label Text="{Binding Message}" IsVisible="{Binding Message, Converter={StaticResource IsNotNullConverter}}" FontSize="13" />
+
+            <Border StrokeShape="RoundRectangle 12" Padding="0">
+                <controls:RouteView Points="{Binding Points}" HeightRequest="260" />
+            </Border>
+
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="2">
+                <Label Text="Distancia" FontSize="12" HorizontalOptions="Center" />
+                <Label Grid.Column="1" Text="Tiempo" FontSize="12" HorizontalOptions="Center" />
+                <Label Grid.Column="2" Text="Ritmo medio" FontSize="12" HorizontalOptions="Center" />
+                <Label Grid.Row="1" Text="{Binding Distance}" FontSize="20" FontFamily="OpenSansSemibold" HorizontalOptions="Center"
+                       TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Time}" FontSize="20" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                <Label Grid.Row="1" Grid.Column="2" Text="{Binding Pace}" FontSize="20" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                <Label Grid.Row="2" Text="Desnivel" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" />
+                <Label Grid.Row="2" Grid.Column="1" Text="Pasos" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" />
+                <Label Grid.Row="2" Grid.Column="2" Text="Cadencia" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" />
+                <Label Grid.Row="3" Text="{Binding Elevation}" FontSize="18" HorizontalOptions="Center" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Steps}" FontSize="18" HorizontalOptions="Center" />
+                <Label Grid.Row="3" Grid.Column="2" Text="{Binding Cadence}" FontSize="18" HorizontalOptions="Center" />
+            </Grid>
+            <Label FontSize="12" HorizontalOptions="Center">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="Tiempo total con paradas: " />
+                        <Span Text="{Binding TotalTime}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Button Text="Compartir imagen" Command="{Binding ShareCommand}" />
+            <Button Text="Guardar imagen en el teléfono" Command="{Binding SaveImageCommand}" BackgroundColor="Transparent" BorderWidth="1"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+
+            <Label Text="Parciales" FontSize="18" FontFamily="OpenSansSemibold" IsVisible="{Binding HasSplits}" Margin="0,8,0,0" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Splits}" Spacing="6">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SplitRow">
+                        <Grid ColumnDefinitions="60,90,*" ColumnSpacing="8">
+                            <Label Text="{Binding Label}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Pace}" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                            <ProgressBar Grid.Column="2" Progress="{Binding Bar}" VerticalOptions="Center"
+                                         ProgressColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

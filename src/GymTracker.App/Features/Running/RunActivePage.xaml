@@ -1,0 +1,50 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Running.RunActivePage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Running"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:RunActiveViewModel"
+    Title="Carrera">
+
+    <Grid RowDefinitions="*,Auto" Padding="20,12">
+        <ScrollView>
+            <VerticalStackLayout Spacing="14">
+                <Label Text="{Binding Gps}" FontSize="13" HorizontalOptions="Center" />
+                <Label Text="{Binding Time}" FontSize="56" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                    <Label Text="{Binding Distance}" FontSize="48" FontFamily="OpenSansSemibold"
+                           TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    <Label Text="{Binding DistanceUnitLabel}" FontSize="20" VerticalOptions="End" Margin="0,0,0,10" />
+                </HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="2">
+                    <Label Text="Ritmo actual" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Column="1" Text="Ritmo medio" FontSize="12" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" Text="{Binding CurrentPace}" FontSize="22" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding AveragePace}" FontSize="22" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                    <Label Grid.Row="2" Text="Pasos" FontSize="12" HorizontalOptions="Center" Margin="0,10,0,0" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="Cadencia" FontSize="12" HorizontalOptions="Center" Margin="0,10,0,0" />
+                    <Label Grid.Row="3" Text="{Binding Steps}" FontSize="22" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding Cadence}" FontSize="22" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
+                </Grid>
+
+                <Border StrokeShape="RoundRectangle 12" Padding="0">
+                    <controls:RouteView Points="{Binding Points}" HeightRequest="240" />
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="8" Padding="0,10,0,0">
+            <Button Text="Pausar" FontSize="18" HeightRequest="56" CornerRadius="28" Command="{Binding PauseCommand}"
+                    IsVisible="{Binding IsPaused, Converter={StaticResource InvertedBoolConverter}}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" IsVisible="{Binding IsPaused}">
+                <Button Text="Reanudar" FontSize="18" HeightRequest="56" CornerRadius="28" Command="{Binding ResumeCommand}" />
+                <Button Grid.Column="1" Text="Terminar" FontSize="18" HeightRequest="56" CornerRadius="28" Command="{Binding FinishCommand}"
+                        BackgroundColor="Transparent" BorderWidth="2"
+                        BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            </Grid>
+            <Button Text="Descartar carrera" Command="{Binding DiscardCommand}" IsVisible="{Binding IsPaused}" BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

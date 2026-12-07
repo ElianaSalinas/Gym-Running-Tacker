@@ -1,0 +1,42 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Nutrition.Views.FoodSearchPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Nutrition.ViewModels"
+    x:DataType="vm:FoodSearchViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nuevo" Command="{Binding NewFoodCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16,8" RowSpacing="8">
+        <SearchBar Text="{Binding Query}" Placeholder="Buscar alimento (p. ej. avena, banana)" SearchCommand="{Binding SearchOnlineCommand}" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button Text="Buscar en internet" Command="{Binding SearchOnlineCommand}" HeightRequest="44" />
+            <Button Grid.Column="1" Text="Crear alimento" Command="{Binding NewFoodCommand}" HeightRequest="44"
+                    BackgroundColor="Transparent" BorderWidth="1" BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+        </Grid>
+        <VerticalStackLayout Grid.Row="2" Spacing="4">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="24" />
+            <Label Text="{Binding Status}" FontSize="13" IsVisible="{Binding Status, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+            <Label Text="{Binding Header}" FontSize="13" FontFamily="OpenSansSemibold" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Results}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:FoodResultRow">
+                    <Grid ColumnDefinitions="*,Auto" Padding="4,10" ColumnSpacing="8">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer CommandParameter="{Binding .}"
+                                Command="{Binding SelectCommand, Source={RelativeSource AncestorType={x:Type vm:FoodSearchViewModel}}, x:DataType=vm:FoodSearchViewModel}" />
+                        </Grid.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontSize="15" />
+                            <Label Text="{Binding Subtitle}" FontSize="12" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding Tag}" FontSize="11" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,35 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Nutrition.Views.FoodEntryPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Nutrition.ViewModels"
+    x:DataType="vm:FoodEntryViewModel"
+    Title="Cantidad">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Editar alimento" Command="{Binding EditFoodCommand}" Order="Secondary" />
+        <ToolbarItem Text="Quitar del diario" Command="{Binding DeleteCommand}" Order="Secondary" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,12" Spacing="10">
+            <Label Text="{Binding FoodName}" FontSize="20" FontFamily="OpenSansSemibold" />
+            <Label Text="{Binding Details}" FontSize="13" />
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Grid ColumnDefinitions="110,*" ColumnSpacing="12" Margin="0,8,0,0">
+                <Entry Text="{Binding Quantity}" Keyboard="Numeric" FontSize="20" HorizontalTextAlignment="Center" />
+                <Picker Grid.Column="1" ItemsSource="{Binding UnitOptions}" SelectedIndex="{Binding UnitIndex}" Title="Unidad" />
+            </Grid>
+            <Label Text="{Binding Note}" FontSize="12" IsVisible="{Binding Note, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+            <Picker ItemsSource="{Binding MealOptions}" SelectedIndex="{Binding MealIndex}" Title="Comida" />
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12" Margin="0,8,0,0">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding Preview}" FontSize="26" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding MacroPreview}" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Guardar" Command="{Binding SaveCommand}" Margin="0,8,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

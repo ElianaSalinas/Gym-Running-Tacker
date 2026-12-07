@@ -32,7 +32,7 @@ docs/
 
 ```
 dotnet test GymRunningTracker.slnx
-dotnet build src/GymTracker.App -t:Run      # con un teléfono o emulador conectado
+powershell -ExecutionPolicy Bypass -File tools\instalar.ps1   # instala en el teléfono conservando los datos
 ```
 
 ## Roadmap — Etapa 1 (MVP)
@@ -40,12 +40,16 @@ dotnet build src/GymTracker.App -t:Run      # con un teléfono o emulador conect
 Cada módulo se prueba en el teléfono y se aprueba antes del siguiente.
 
 - [x] 1. Base: BD cifrada, migraciones, papelera de 30 días, exportar/importar JSON y CSV, perfil
-- [ ] 2. Cuerpo: peso y medidas
-- [ ] 3. Ejercicios y rutinas
-- [ ] 4. Sesión activa y descanso
-- [ ] 5. Nutrición y agua
-- [ ] 6. Pasos (Health Connect)
-- [ ] 7. Dashboard y gráficos
+- [ ] 2. Cuerpo: peso y medidas (construido; falta probar en el teléfono, ver `pruebas pendientes.txt`)
+- [ ] 3. Ejercicios y rutinas (construido; falta probar en el teléfono)
+- [ ] 4. Sesión activa y descanso (construido; falta probar en el teléfono)
+- [ ] 5. Nutrición y agua (construido; falta probar en el teléfono)
+- [ ] 6. Pasos (Health Connect) (construido; falta probar en el teléfono)
+- [ ] 7. Dashboard y gráficos (construido; falta probar en el teléfono)
+
+## Etapa 2
+
+- [ ] 8. Running con GPS: ruta, ritmo, parciales, pasos e imagen para compartir (construido; falta probar en el teléfono)
 
 ## Módulo 1 — prueba manual en el teléfono
 

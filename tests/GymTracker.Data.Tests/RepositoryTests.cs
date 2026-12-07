@@ -20,11 +20,11 @@ public class RepositoryTests
         var p = (await repo.SaveAsync(new UserProfile { Name = "Eli", HeightCm = 165 })).Value!;
         var created = p.CreatedAt;
         t.Clock.Advance(TimeSpan.FromHours(1));
-        p.UnitSystem = UnitSystem.Imperial;
+        p.WeightUnit = MassUnit.Lb;
         await repo.SaveAsync(p);
 
         var loaded = (await repo.GetAsync(p.Id)).Value!;
-        Assert.Equal(UnitSystem.Imperial, loaded.UnitSystem);
+        Assert.Equal(MassUnit.Lb, loaded.WeightUnit);
         Assert.Equal(165, loaded.HeightCm);
         Assert.Equal(created, loaded.CreatedAt);
         Assert.Equal(t.Clock.UtcNow, loaded.UpdatedAt);

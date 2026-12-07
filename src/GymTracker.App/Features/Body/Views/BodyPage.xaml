@@ -1,0 +1,65 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Body.Views.BodyPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Body.ViewModels"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:BodyViewModel"
+    Title="Progreso">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                   IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Button Text="Gráficos: peso, calorías, pasos y volumen" Command="{Binding OpenChartsCommand}" />
+
+            <!-- Peso -->
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Peso" FontSize="18" FontFamily="OpenSansSemibold" VerticalOptions="Center" />
+                        <Button Grid.Column="1" Text="Historial" Command="{Binding OpenWeightCommand}"
+                                BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    </Grid>
+                    <Label Text="{Binding Weight.Current}" FontSize="32" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding Weight.Change}" />
+                    <Label Text="{Binding Weight.Average}" />
+                    <Label Text="{Binding Weight.Bmi}" FontSize="13" />
+                    <controls:PeriodChart Points="{Binding Weight.Last30}" Trend="{Binding Weight.Trend30}"
+                                          From="{Binding Weight.From30}" To="{Binding Weight.To30}" Unit="{Binding WeightUnit}"
+                                          EmptyText="Sin pesajes en los últimos 30 días"
+                                          IsVisible="{Binding Weight.HasData}" Margin="0,8,0,0" />
+                    <Label Text="Últimos 30 días · puntos: peso de cada día · línea rosa: media de 7 días" FontSize="12"
+                           IsVisible="{Binding Weight.HasData}" />
+                    <Button Text="Registrar peso" Command="{Binding LogWeightCommand}" Margin="0,8,0,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Medidas -->
+            <Label Text="Medidas" FontSize="20" FontFamily="OpenSansSemibold" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Measurements}" Spacing="0">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MetricRow">
+                        <Grid ColumnDefinitions="*,Auto" Padding="4,14" MinimumHeightRequest="48">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding OpenMetricCommand, Source={RelativeSource AncestorType={x:Type vm:BodyViewModel}}, x:DataType=vm:BodyViewModel}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}" FontSize="16" />
+                                <Label Text="{Binding When}" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Value}" FontSize="16" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="Añadir una medida propia" Command="{Binding AddCustomCommand}"
+                    BackgroundColor="Transparent" BorderWidth="1"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

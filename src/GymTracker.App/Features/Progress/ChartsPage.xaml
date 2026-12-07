@@ -1,0 +1,30 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Progress.ChartsPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Progress"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:ChartsViewModel"
+    Title="Gráficos">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <controls:SegmentedControl Items="{Binding MetricOptions}" SelectedIndex="{Binding MetricIndex}" />
+            <controls:SegmentedControl Items="{Binding PeriodOptions}" SelectedIndex="{Binding PeriodIndex}" />
+
+            <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                   IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+
+            <Border Padding="16" StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding Headline}" FontSize="22" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding Detail}" IsVisible="{Binding Detail, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                    <Label Text="{Binding Comparison}" IsVisible="{Binding Comparison, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                    <controls:PeriodChart Margin="0,10,0,0" HeightRequest="240"
+                                          Points="{Binding Points}" Trend="{Binding Trend}" Bars="{Binding Bars}"
+                                          Goal="{Binding Goal}" Unit="{Binding Unit}" Decimals="{Binding Decimals}"
+                                          From="{Binding From}" To="{Binding To}" EmptyText="{Binding EmptyText}" />
+                    <Label Text="{Binding Legend}" FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

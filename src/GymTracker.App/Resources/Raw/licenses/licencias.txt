@@ -1,0 +1,42 @@
+CATÁLOGO DE EJERCICIOS
+Nombres, músculos, equipo e instrucciones: exercises-dataset
+https://github.com/hasaneyldrm/exercises-dataset
+Las animaciones de ese proyecto NO van dentro de la app ni de su código: se descargan
+del repositorio del dataset la primera vez que se muestran y se guardan solo en este teléfono,
+a 180×180, para uso personal.
+Animaciones © Gym visual — https://gymvisual.com/
+Su uso se rige por los términos de Gym visual, no por la licencia MIT de abajo:
+https://gymvisual.com/content/3-terms-and-conditions-of-use
+
+MIT License
+
+Copyright (c) 2026 Hasan Emir Yıldırım
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation and data files (the "Software"),
+to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+DATOS DE ALIMENTOS
+Open Food Facts — https://openfoodfacts.org
+Los datos de productos que eliges desde Open Food Facts se guardan en tu teléfono.
+Base de datos disponible bajo la Open Database License (ODbL) v1.0;
+el contenido de cada producto, bajo la Database Contents License (DbCL) v1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+USDA FoodData Central — https://fdc.nal.usda.gov
+U.S. Department of Agriculture, Agricultural Research Service. Datos de dominio público (CC0 1.0).

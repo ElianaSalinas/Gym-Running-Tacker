@@ -2,9 +2,48 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 	<!-- allowBackup=false: la copia automática de Android restauraría la BD cifrada
 	     sin su clave del Keystore y no se podría abrir. La copia se hace con Exportar. -->
-	<application android:allowBackup="false" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="Gym Running Tracker"></application>
+	<application android:allowBackup="false" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="Gym Running Tracker">
+		<!-- Android 9–13: Health Connect abre esta pantalla desde "Política de privacidad". -->
+		<activity android:name="com.elianasalinas.gymrunningtracker.HealthPermissionsRationaleActivity" android:exported="true" android:label="Privacidad">
+			<intent-filter>
+				<action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+			</intent-filter>
+		</activity>
+		<!-- Android 14+: Health Connect abre aquí la explicación de privacidad de los permisos. -->
+		<activity-alias android:name="ViewPermissionUsageActivity" android:exported="true"
+			android:targetActivity="com.elianasalinas.gymrunningtracker.HealthPermissionsRationaleActivity"
+			android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+			<intent-filter>
+				<action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+				<category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+			</intent-filter>
+		</activity-alias>
+		<!-- Temporizador de descanso: cuenta atrás y vibración con la pantalla bloqueada (HU-B2). -->
+		<service android:name="com.elianasalinas.gymrunningtracker.RunTrackingService" android:exported="false" android:foregroundServiceType="location" />
+		<service android:name="com.elianasalinas.gymrunningtracker.RestTimerService" android:exported="false" android:foregroundServiceType="specialUse">
+			<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Temporizador de descanso entre series iniciado por el usuario" />
+		</service>
+	</application>
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+	<uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+	<uses-feature android:name="android.hardware.location.gps" android:required="false" />
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+	<uses-permission android:name="android.permission.VIBRATE" />
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<!-- Health Connect: solo lectura (módulo 6). -->
+	<uses-permission android:name="android.permission.health.READ_STEPS" />
+	<uses-permission android:name="android.permission.health.READ_DISTANCE" />
+	<uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+	<uses-permission android:name="android.permission.health.READ_EXERCISE" />
+	<queries>
+		<package android:name="com.google.android.apps.healthdata" />
+	</queries>
 	<!-- Solo Android 9 necesita este permiso para guardar el archivo exportado. -->
 	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 </manifest>
