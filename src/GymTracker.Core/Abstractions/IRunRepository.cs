@@ -19,4 +19,11 @@ public interface IRunRepository : IRepository<RunSession>
     Task<Result<IReadOnlyList<RunSession>>> ListFinishedAsync(int limit = 100);
     /// <summary>Carreras terminadas desde una fecha, de la más antigua a la más reciente (gráficos).</summary>
     Task<Result<IReadOnlyList<RunSession>>> ListFinishedSinceAsync(DateTime sinceUtc);
+    /// <summary>
+    /// Crea o reemplaza una carrera en caminadora con sus tramos (en orden). Las cifras totales
+    /// se calculan de los tramos.
+    /// </summary>
+    Task<Result<RunSession>> SaveTreadmillAsync(RunSession run, IReadOnlyList<RunInterval> intervals);
+    /// <summary>Tramos de una carrera en caminadora, en orden.</summary>
+    Task<Result<IReadOnlyList<RunInterval>>> GetIntervalsAsync(Guid runId);
 }

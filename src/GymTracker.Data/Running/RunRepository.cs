@@ -91,11 +91,46 @@ public sealed class RunRepository(AppDatabase db, IClock clock) : SqliteReposito
         Run<IReadOnlyList<RunSession>>(async c => Result<IReadOnlyList<RunSession>>.Ok(await c.QueryAsync<RunSession>(
             "SELECT * FROM RunSession WHERE Status = ? AND DeletedAt IS NULL AND StartedAt >= ? ORDER BY StartedAt", Finished, sinceUtc)));
 
+    public Task<Result<RunSession>> SaveTreadmillAsync(RunSession run, IReadOnlyList<RunInterval> intervals) =>
+        Run(async c =>
+        {
+            var valid = intervals.Where(i => i.Seconds > 0 && i.DistanceM >= 0).ToList();
+            if (valid.Count == 0) return Result<RunSession>.Fail("Añade al menos un tramo con duración.");
+            var now = _clock.UtcNow;
+            await c.RunInTransactionAsync(conn =>
+            {
+                run.Kind = RunKind.Treadmill;
+                run.Status = RunStatus.Finished;
+                if (string.IsNullOrWhiteSpace(run.Name)) run.Name = "Caminadora";
+                run.MovingSeconds = valid.Sum(i => i.Seconds);
+                run.ElapsedSeconds = run.MovingSeconds;
+                run.DistanceM = valid.Sum(i => i.DistanceM);
+                run.EndedAt = run.StartedAt.AddSeconds(run.MovingSeconds);
+                Upsert(conn, run, now);
+
+                foreach (var old in conn.Query<RunInterval>("SELECT * FROM RunInterval WHERE RunId = ? AND DeletedAt IS NULL", run.Id))
+                    MarkDeleted<RunInterval>(conn, old.Id, deleted: true, now);
+                var seq = 0;
+                foreach (var i in valid)
+                {
+                    Upsert(conn, new RunInterval
+                    {
+                        RunId = run.Id, Seq = seq++, Seconds = i.Seconds, DistanceM = i.DistanceM, InclinePercent = i.InclinePercent,
+                    }, now);
+                }
+            });
+            return Result<RunSession>.Ok(run);
+        });
+
+    public Task<Result<IReadOnlyList<RunInterval>>> GetIntervalsAsync(Guid runId) =>
+        Run<IReadOnlyList<RunInterval>>(async c => Result<IReadOnlyList<RunInterval>>.Ok(await c.QueryAsync<RunInterval>(
+            "SELECT * FROM RunInterval WHERE RunId = ? AND DeletedAt IS NULL ORDER BY Seq", runId)));
+
     public override Task<Result> DeleteAsync(Guid id) => Cascade(id, deleted: true);
 
     public override Task<Result> RestoreAsync(Guid id) => Cascade(id, deleted: false);
 
-    /// <summary>La carrera va a la papelera (o vuelve) con sus puntos.</summary>
+    /// <summary>La carrera va a la papelera (o vuelve) con sus puntos y tramos.</summary>
     private Task<Result> Cascade(Guid runId, bool deleted) =>
         Run(async c =>
         {
@@ -106,10 +141,13 @@ public sealed class RunRepository(AppDatabase db, IClock clock) : SqliteReposito
                 var run = conn.Find<RunSession>(runId);
                 if (run is null) return;
                 found = true;
-                if (deleted)
-                    conn.Execute("UPDATE RunPoint SET DeletedAt = ?, UpdatedAt = ? WHERE RunId = ? AND DeletedAt IS NULL", now, now, runId);
-                else
-                    conn.Execute("UPDATE RunPoint SET DeletedAt = NULL, UpdatedAt = ? WHERE RunId = ? AND DeletedAt = ?", now, runId, run.DeletedAt);
+                foreach (var table in new[] { nameof(RunPoint), nameof(RunInterval) })
+                {
+                    if (deleted)
+                        conn.Execute($"UPDATE {table} SET DeletedAt = ?, UpdatedAt = ? WHERE RunId = ? AND DeletedAt IS NULL", now, now, runId);
+                    else
+                        conn.Execute($"UPDATE {table} SET DeletedAt = NULL, UpdatedAt = ? WHERE RunId = ? AND DeletedAt = ?", now, runId, run.DeletedAt);
+                }
                 MarkDeleted<RunSession>(conn, runId, deleted, now);
             });
             return found ? Result.Ok() : Result.Fail("La carrera no existe.");

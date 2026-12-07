@@ -9,7 +9,8 @@ namespace GymTracker.App.Features.Running;
 
 /// <summary>
 /// Imagen PNG para compartir (estilo de las apps de running): forma de la ruta en rosa sobre fondo oscuro
-/// y debajo distancia, tiempo, ritmo, desnivel, pasos y cadencia. 1080×1350 (formato vertical de redes).
+/// (o el perfil de tramos, en caminadora) y debajo distancia, tiempo, ritmo, desnivel, pasos y cadencia.
+/// 1080×1350 (formato vertical de redes).
 /// </summary>
 public static class RunImage
 {
@@ -19,7 +20,8 @@ public static class RunImage
     private static readonly Color Pink = Color.FromArgb("#F48FB1");
     private static readonly Color Muted = Color.FromArgb("#B0B0B0");
 
-    public static byte[] Render(RunSession run, IReadOnlyList<GeoSample> points, DistanceUnit unit)
+    /// <param name="tramos">En caminadora, los tramos: se dibuja el perfil de velocidades en vez de la ruta.</param>
+    public static byte[] Render(RunSession run, IReadOnlyList<GeoSample> points, DistanceUnit unit, IReadOnlyList<TreadmillTramo>? tramos = null)
     {
         using var context = new PlatformBitmapExportService().CreateContext(Width, Height, 1);
         var canvas = context.Canvas;
@@ -48,7 +50,10 @@ public static class RunImage
 
         // Ruta.
         var routeBox = new RectF(80, 190, Width - 160, 640);
-        if (points.Count >= 2)
+        var treadmill = run.Kind == RunKind.Treadmill;
+        if (treadmill && tramos is { Count: > 0 })
+            IntervalPainter.Paint(canvas, routeBox, tramos, unit, Pink, Colors.White, Muted, fontSize: 34, padding: 20);
+        else if (points.Count >= 2)
             RoutePainter.Paint(canvas, routeBox, points, Pink, Colors.White, strokeWidth: 12, padding: 30);
 
         // Cifras: fila principal grande y fila secundaria.
@@ -60,13 +65,23 @@ public static class RunImage
         };
         DrawRow(canvas, main, y: 880, valueSize: 60);
 
-        var extra = new List<(string, string)> { ("Desnivel", $"+{run.ElevationGainM:0} m") };
-        if (run.Steps > 0)
+        var extra = new List<(string, string)>();
+        if (treadmill)
         {
-            extra.Add(("Pasos", RunText.Steps(run.Steps)));
-            extra.Add(("Cadencia", RunText.Cadence(run.Steps, run.MovingSeconds)));
+            extra.Add(("Vel. media", TreadmillMath.FormatSpeed(TreadmillMath.Speed(run.MovingSeconds, run.DistanceM, unit), unit)));
+            extra.Add(("Tramos", (tramos?.Count ?? 0).ToString()));
+            extra.Add(("Lugar", "Caminadora"));
         }
-        else extra.Add(("Tiempo total", RunMath.FormatDuration(run.ElapsedSeconds)));
+        else
+        {
+            extra.Add(("Desnivel", $"+{run.ElevationGainM:0} m"));
+            if (run.Steps > 0)
+            {
+                extra.Add(("Pasos", RunText.Steps(run.Steps)));
+                extra.Add(("Cadencia", RunText.Cadence(run.Steps, run.MovingSeconds)));
+            }
+            else extra.Add(("Tiempo total", RunMath.FormatDuration(run.ElapsedSeconds)));
+        }
         DrawRow(canvas, extra, y: 1060, valueSize: 44);
 
         // Pie.

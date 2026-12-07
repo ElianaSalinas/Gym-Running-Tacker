@@ -14,6 +14,9 @@ public sealed class AppDatabase : IAsyncDisposable
 
     static AppDatabase() => SQLitePCL.Batteries_V2.Init();
 
+    /// <summary>Todas las tablas (las de datos y el registro de cambios), con Id como clave primaria.</summary>
+    private static IEnumerable<Type> MappedTypes => EntityRegistry.All.Append(typeof(Core.Entities.ChangeLogEntry));
+
     private readonly string _path;
     private readonly IDatabaseKeyProvider _keyProvider;
     private readonly SemaphoreSlim _gate = new(1, 1);
@@ -44,7 +47,13 @@ public sealed class AppDatabase : IAsyncDisposable
             await connection.ExecuteScalarAsync<int>("SELECT count(*) FROM sqlite_master");
             await connection.ExecuteScalarAsync<string>("PRAGMA journal_mode = WAL");
             await connection.RunInTransactionAsync(_ => { });
-            Migrations.Apply(connection.GetConnection());
+            // sqlite-net guarda en una caché de todo el proceso cómo es cada tabla. Si la primera vez que la usa
+            // no es un CreateTable (base ya migrada), la registra sin clave primaria: editar y borrar fallan
+            // ("has no PK") y Find(id) devuelve otra fila. Se registran todas con Id como clave antes de nada.
+            var sync = connection.GetConnection();
+            foreach (var type in MappedTypes)
+                sync.GetMapping(type, CreateFlags.ImplicitPK);
+            Migrations.Apply(sync);
 
             _connection = connection;
             return connection;

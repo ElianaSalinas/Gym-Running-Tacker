@@ -26,6 +26,12 @@
             <Label Text="Sigue la ruta con el GPS del teléfono, también con la pantalla apagada. Para empezar con buena señal, sal al aire libre y espera unos segundos."
                    FontSize="13" IsVisible="{Binding HasActive, Converter={StaticResource InvertedBoolConverter}}" />
 
+            <Button Text="Registrar caminadora" Command="{Binding TreadmillCommand}"
+                    BackgroundColor="Transparent" BorderWidth="1"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            <Label Text="Escribe tú el tiempo y la velocidad o el ritmo, también por tramos (5 min a 6 km/h, 20 min a 10…)."
+                   FontSize="13" />
+
             <Label Text="{Binding Totals}" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
 
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding History}">

@@ -37,10 +37,15 @@ public sealed class RegisterPage : ContentPage
         _open = true;
         try
         {
-            var choice = await DisplayActionSheetAsync("¿Qué quieres registrar?", "Cancelar", null, "Comida", "Agua", "Entreno", "Carrera", "Peso", "Medida corporal", "Pasos");
+            var choice = await DisplayActionSheetAsync("¿Qué quieres registrar?", "Cancelar", null, "Comida", "Agua", "Entreno", "Carrera", "Caminadora", "Peso", "Medida corporal", "Pasos");
             if (choice == "Carrera")
             {
                 await Shell.Current.GoToAsync("//workout/run");
+                return;
+            }
+            if (choice == "Caminadora")
+            {
+                await Shell.Current.GoToAsync("//workout/run/runtreadmill");
                 return;
             }
             if (choice == "Pasos")

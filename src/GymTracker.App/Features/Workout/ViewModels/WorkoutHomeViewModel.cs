@@ -63,18 +63,20 @@ public partial class WorkoutHomeViewModel(
     [RelayCommand]
     private Task HistoryAsync() => Shell.Current.GoToAsync("history");
 
-    [RelayCommand]
-    private async Task NewRoutineAsync()
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task NewRoutineAsync() => UiGuard.RunAsync("Nueva rutina", async () =>
     {
         var name = await Shell.Current.CurrentPage.DisplayPromptAsync("Nueva rutina", "Nombre de la rutina",
             "Crear", "Cancelar", "Ej.: Torso / Pierna", maxLength: 60);
+        UiGuard.Log($"Nueva rutina: nombre = {name ?? "(cancelado)"}");
         if (string.IsNullOrWhiteSpace(name)) return;
 
         var routine = await routines.SaveAsync(new Routine { Name = name.Trim() });
-        if (!routine.IsSuccess) { Error = routine.Error; return; }
-        await routines.AddDayAsync(routine.Value!.Id, "Día 1");
+        if (!routine.IsSuccess) { Error = routine.Error; await UiGuard.AlertAsync("No se pudo crear la rutina", routine.Error!); return; }
+        var day = await routines.AddDayAsync(routine.Value!.Id, "Día 1");
+        if (!day.IsSuccess) UiGuard.Log($"Nueva rutina: no se pudo crear el Día 1: {day.Error}");
         await Shell.Current.GoToAsync("routine", new Dictionary<string, object> { ["id"] = routine.Value!.Id });
-    }
+    });
 
     [RelayCommand]
     private Task OpenAsync(RoutineRow row) =>

@@ -34,7 +34,8 @@ public partial class RunHomeViewModel(IRunRepository runs, IRunTracker tracker, 
         if (!list.IsSuccess) { Error = list.Error; return; }
         History.Clear();
         foreach (var r in list.Value!)
-            History.Add(new RunRow(r.Id, RunText.When(r.StartedAt), RunText.Distance(r.DistanceM, profile.DistanceUnit),
+            History.Add(new RunRow(r.Id, (r.Kind == Core.Entities.RunKind.Treadmill ? "Caminadora · " : "") + RunText.When(r.StartedAt),
+                RunText.Distance(r.DistanceM, profile.DistanceUnit),
                 $"{Core.Running.RunMath.FormatDuration(r.MovingSeconds)} · {RunText.AveragePace(r.MovingSeconds, r.DistanceM, profile.DistanceUnit)}"));
 
         var since = DateTime.UtcNow.AddDays(-7);
@@ -59,6 +60,9 @@ public partial class RunHomeViewModel(IRunRepository runs, IRunTracker tracker, 
         }
         finally { IsBusy = false; }
     }
+
+    [RelayCommand]
+    private Task TreadmillAsync() => Shell.Current.GoToAsync("runtreadmill");
 
     [RelayCommand]
     private Task ContinueAsync() => Shell.Current.GoToAsync("runactive");

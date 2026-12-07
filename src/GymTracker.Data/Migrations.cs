@@ -103,6 +103,14 @@ public static class Migrations
             db.Execute("CREATE INDEX IF NOT EXISTS ix_runsession_started ON RunSession(StartedAt)");
             db.Execute("CREATE INDEX IF NOT EXISTS ix_runpoint_run ON RunPoint(RunId, Seq)");
         }),
+        (8, db =>
+        {
+            // Carreras en caminadora: tipo de carrera y tramos escritos a mano.
+            db.CreateTable<RunSession>(CreateFlags.ImplicitPK);
+            db.Execute("UPDATE RunSession SET Kind = COALESCE(Kind, 0)");
+            db.CreateTable<RunInterval>(CreateFlags.ImplicitPK);
+            db.Execute("CREATE INDEX IF NOT EXISTS ix_runinterval_run ON RunInterval(RunId, Seq)");
+        }),
     ];
 
     public static int LatestVersion => All[^1].Version;

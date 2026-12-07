@@ -119,4 +119,23 @@ public class ExerciseTests
         Assert.Equal("0001", all["Press banca pausa"]); // la variante usa la animación del original
         Assert.Equal("", all["Mi ejercicio"]);
     }
+
+    [Theory]
+    [InlineData("sentadilla con barra", "Barbell full squat")]
+    [InlineData("press banca mancuernas", "Dumbbell bench press")]
+    [InlineData("peso muerto", "Barbell deadlift")]
+    [InlineData("dominadas", "Pull-up")]
+    [InlineData("jalón al pecho", "Cable pulldown")]
+    [InlineData("curl biceps", "Dumbbell biceps curl")]
+    [InlineData("Bíceps", "Dumbbell biceps curl")]
+    [InlineData("elevaciones laterales", "Dumbbell lateral raise")]
+    [InlineData("squat", "Barbell full squat")]
+    public async Task Search_InSpanish_FindsCatalogExercises(string query, string expected)
+    {
+        await using var t = new TempDatabase();
+        await new ExerciseSeeder(t.Db, t.Clock).SeedAsync(() => Task.FromResult<Stream>(File.OpenRead(RealSeedPath())));
+        var repo = new ExerciseRepository(t.Db, t.Clock);
+        var names = (await repo.SearchAsync(new ExerciseFilter(Text: query))).Value!.Select(e => e.Name).ToList();
+        Assert.Contains(names, n => n.Equals(expected, StringComparison.OrdinalIgnoreCase));
+    }
 }

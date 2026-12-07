@@ -23,6 +23,7 @@ public partial class AppShell : Shell
 		Routing.RegisterRoute("run", typeof(RunHomePage));
 		Routing.RegisterRoute("runactive", typeof(RunActivePage));
 		Routing.RegisterRoute("runsummary", typeof(RunSummaryPage));
+		Routing.RegisterRoute("runtreadmill", typeof(RunTreadmillPage));
 		Routing.RegisterRoute("custommeasurement", typeof(CustomMeasurementPage));
 		Routing.RegisterRoute("licenses", typeof(LicensesPage));
 		Routing.RegisterRoute("library", typeof(ExerciseLibraryPage));

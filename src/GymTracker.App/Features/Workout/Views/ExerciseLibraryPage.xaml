@@ -11,7 +11,7 @@
     </ContentPage.ToolbarItems>
 
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="16,8" RowSpacing="6">
-        <SearchBar Text="{Binding SearchText}" Placeholder="Buscar (en inglés: press, squat, curl…)" />
+        <SearchBar Text="{Binding SearchText}" Placeholder="Buscar: sentadilla, press banca, curl…" />
         <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="8">
             <Picker Title="Músculo" ItemsSource="{Binding MuscleOptions}" SelectedIndex="{Binding MuscleIndex}" />
             <Picker Grid.Column="1" Title="Equipo" ItemsSource="{Binding EquipmentOptions}" SelectedIndex="{Binding EquipmentIndex}" />

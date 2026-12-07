@@ -126,6 +126,8 @@ public static class MauiProgram
 		builder.Services.AddTransient<RunActivePage>();
 		builder.Services.AddTransient<RunSummaryViewModel>();
 		builder.Services.AddTransient<RunSummaryPage>();
+		builder.Services.AddTransient<RunTreadmillViewModel>();
+		builder.Services.AddTransient<RunTreadmillPage>();
 		builder.Services.AddTransient<ChartsViewModel>();
 		builder.Services.AddTransient<ChartsPage>();
 		builder.Services.AddTransient<BodyViewModel>();

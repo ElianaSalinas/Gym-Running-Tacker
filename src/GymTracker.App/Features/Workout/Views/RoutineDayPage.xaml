@@ -16,7 +16,7 @@
             <Label Text="{Binding Weekday}" FontSize="13" />
             <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
             <Label Text="Aún no hay ejercicios en este día." IsVisible="{Binding IsEmpty}" />
-            <Label Text="Toca un ejercicio para cambiar series, repeticiones y descanso. Mantén pulsado y arrastra para ordenar."
+            <Label Text="Toca un ejercicio para cambiar series, repeticiones y descanso; ✕ lo quita del día. Mantén pulsado y arrastra para ordenar."
                    FontSize="12" />
         </VerticalStackLayout>
 
@@ -29,11 +29,17 @@
                             <TapGestureRecognizer CommandParameter="{Binding .}"
                                 Command="{Binding OpenCommand, Source={RelativeSource AncestorType={x:Type vm:RoutineDayViewModel}}, x:DataType=vm:RoutineDayViewModel}" />
                         </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="{Binding Name}" FontSize="16" />
-                            <Label Text="{Binding Target}" FontSize="13" />
-                            <Label Text="{Binding Alternative}" FontSize="12" IsVisible="{Binding Alternative, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
-                        </VerticalStackLayout>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Name}" FontSize="16" />
+                                <Label Text="{Binding Target}" FontSize="13" />
+                                <Label Text="{Binding Alternative}" FontSize="12" IsVisible="{Binding Alternative, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="✕" FontSize="18" Padding="0" WidthRequest="44" HeightRequest="44"
+                                    VerticalOptions="Center" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                                    SemanticProperties.Description="Quitar de este día" CommandParameter="{Binding .}"
+                                    Command="{Binding RemoveCommand, Source={RelativeSource AncestorType={x:Type vm:RoutineDayViewModel}}, x:DataType=vm:RoutineDayViewModel}" />
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

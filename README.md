@@ -50,6 +50,8 @@ Cada módulo se prueba en el teléfono y se aprueba antes del siguiente.
 ## Etapa 2
 
 - [ ] 8. Running con GPS: ruta, ritmo, parciales, pasos e imagen para compartir (construido; falta probar en el teléfono)
+- [ ] 8b. Caminadora: carreras escritas a mano por tramos (tiempo + velocidad, ritmo o distancia), con perfil de velocidades e imagen (construido; falta probar)
+- [ ] Búsqueda de ejercicios en español (sentadilla → squat, sin tildes ni plurales)
 
 ## Módulo 1 — prueba manual en el teléfono
 

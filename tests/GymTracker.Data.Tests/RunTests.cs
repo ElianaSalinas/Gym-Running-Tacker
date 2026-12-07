@@ -57,4 +57,41 @@ public class RunTests
         await repo.RestoreAsync(run.Id);
         Assert.Equal(10, (await repo.GetPointsAsync(run.Id)).Value!.Count);
     }
+
+    [Fact]
+    public async Task Treadmill_SavesIntervals_ComputesTotals_AndReplacesOnEdit()
+    {
+        await using var t = new TempDatabase();
+        var repo = new RunRepository(t.Db, t.Clock);
+        var start = t.Clock.UtcNow.AddHours(-2);
+        var run = new RunSession { Name = "", StartedAt = start };
+        // 5 min a 6 km/h, 20 min a 10 km/h, 5 min a 6 km/h.
+        RunInterval I(double min, double kmh) => new() { Seconds = min * 60, DistanceM = kmh * 1000 * min / 60 };
+        var saved = (await repo.SaveTreadmillAsync(run, [I(5, 6), I(20, 10), I(5, 6)])).Value!;
+        Assert.Equal(RunKind.Treadmill, saved.Kind);
+        Assert.Equal(RunStatus.Finished, saved.Status);
+        Assert.Equal("Caminadora", saved.Name);
+        Assert.Equal(1800, saved.MovingSeconds, 3);
+        Assert.Equal(4333.3, saved.DistanceM, 1);
+        Assert.Equal(start.AddMinutes(30), saved.EndedAt);
+        Assert.Single((await repo.ListFinishedAsync()).Value!);
+        Assert.Null((await repo.GetActiveAsync()).Value); // no bloquea empezar una carrera con GPS
+
+        var intervals = (await repo.GetIntervalsAsync(run.Id)).Value!;
+        Assert.Equal([300d, 1200, 300], intervals.Select(i => i.Seconds));
+
+        // Editar: se reemplazan los tramos.
+        var edited = await repo.SaveTreadmillAsync(saved, [I(30, 8)]);
+        Assert.True(edited.IsSuccess, edited.Error);
+        Assert.Single((await repo.GetIntervalsAsync(run.Id)).Value!);
+        Assert.Equal(4000, (await repo.GetAsync(run.Id)).Value!.DistanceM, 1);
+
+        Assert.False((await repo.SaveTreadmillAsync(new RunSession { StartedAt = start }, [])).IsSuccess);
+
+        t.Clock.Advance(TimeSpan.FromMinutes(1)); // la papelera distingue por la hora del borrado
+        await repo.DeleteAsync(run.Id);
+        Assert.Empty((await repo.GetIntervalsAsync(run.Id)).Value!);
+        await repo.RestoreAsync(run.Id);
+        Assert.Single((await repo.GetIntervalsAsync(run.Id)).Value!);
+    }
 }

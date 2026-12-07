@@ -11,7 +11,8 @@ namespace GymTracker.App.Features.Workout.ViewModels;
 public sealed record DayExerciseRow(Guid Id, string Name, string Target, string Alternative);
 
 /// <summary>Un día de la rutina: ejercicios en orden (arrastrar para reordenar), añadir y configurar.</summary>
-public partial class RoutineDayViewModel(IRoutineRepository routines, IRepository<RoutineDay> days, SessionLauncher launcher)
+public partial class RoutineDayViewModel(
+    IRoutineRepository routines, IRepository<RoutineDay> days, IRepository<RoutineExercise> items, SessionLauncher launcher)
     : ObservableObject, IQueryAttributable
 {
     private Guid _id;
@@ -102,13 +103,26 @@ public partial class RoutineDayViewModel(IRoutineRepository routines, IRepositor
         await LoadAsync();
     }
 
-    [RelayCommand]
-    private async Task DeleteAsync()
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task DeleteAsync() => UiGuard.RunAsync("Borrar día", async () =>
     {
-        var ok = await Shell.Current.DisplayAlertAsync("Borrar día",
-            $"¿Borrar «{Title}» y sus ejercicios? Se guarda 30 días en la papelera.", "Borrar", "Cancelar");
+        var ok = await UiGuard.ConfirmAsync("Borrar día",
+            $"¿Borrar «{Title}» y sus ejercicios? Se guarda 30 días en la papelera.", "Borrar");
         if (!ok) return;
-        await routines.DeleteDayCascadeAsync(_id);
+        var deleted = await routines.DeleteDayCascadeAsync(_id);
+        if (!deleted.IsSuccess) { Error = deleted.Error; return; }
         await Shell.Current.GoToAsync("..");
-    }
+    });
+
+    /// <summary>Quita un ejercicio del día desde la lista (botón ✕).</summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task RemoveAsync(DayExerciseRow row) => UiGuard.RunAsync("Quitar ejercicio", async () =>
+    {
+        var ok = await UiGuard.ConfirmAsync("Quitar ejercicio", $"¿Quitar «{row.Name}» de este día?", "Quitar");
+        if (!ok) return;
+        var removed = await items.DeleteAsync(row.Id);
+        if (!removed.IsSuccess) { Error = removed.Error; return; }
+        Exercises.Remove(row);
+        IsEmpty = Exercises.Count == 0;
+    });
 }

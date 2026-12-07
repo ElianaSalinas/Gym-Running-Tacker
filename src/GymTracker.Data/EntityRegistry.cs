@@ -32,6 +32,7 @@ public static class EntityRegistry
         typeof(DailyActivity),
         typeof(RunSession),
         typeof(RunPoint),
+        typeof(RunInterval),
         typeof(ChangeLogEntry),
     ];
 }

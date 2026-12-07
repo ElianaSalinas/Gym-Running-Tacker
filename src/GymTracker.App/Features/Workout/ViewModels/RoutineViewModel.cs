@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GymTracker.App.Services;
 using GymTracker.Core.Abstractions;
 using GymTracker.Core.Entities;
 using GymTracker.Core.Training;
@@ -94,14 +95,27 @@ public partial class RoutineViewModel(IRoutineRepository routines) : ObservableO
         await LoadAsync();
     }
 
-    [RelayCommand]
-    private async Task DeleteAsync()
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task DeleteAsync() => UiGuard.RunAsync("Borrar rutina", async () =>
     {
-        var ok = await Shell.Current.DisplayAlertAsync("Borrar rutina",
-            $"¿Borrar «{Name}» con sus días? Se guarda 30 días en la papelera.", "Borrar", "Cancelar");
+        var ok = await UiGuard.ConfirmAsync("Borrar rutina",
+            $"¿Borrar «{Name}» con sus días? Se guarda 30 días en la papelera.", "Borrar");
         if (!ok) return;
-        await routines.DeleteAsync(_id);
+        var deleted = await routines.DeleteAsync(_id);
+        if (!deleted.IsSuccess) { Error = deleted.Error; await UiGuard.AlertAsync("No se pudo borrar", deleted.Error!); return; }
         _routine = null;
         await Shell.Current.GoToAsync("..");
-    }
+    });
+
+    /// <summary>Borra un día desde la lista (botón ✕), sin entrar en él.</summary>
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task DeleteDayAsync(DayRow row) => UiGuard.RunAsync("Borrar día", async () =>
+    {
+        var ok = await UiGuard.ConfirmAsync("Borrar día",
+            $"¿Borrar «{row.Name}» y sus ejercicios? Se guarda 30 días en la papelera.", "Borrar");
+        if (!ok) return;
+        var deleted = await routines.DeleteDayCascadeAsync(row.Id);
+        if (!deleted.IsSuccess) { Error = deleted.Error; return; }
+        Days.Remove(row);
+    });
 }

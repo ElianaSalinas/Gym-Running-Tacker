@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using GymTracker.App.Services;
 using GymTracker.Core.Abstractions;
 using GymTracker.Core.Entities;
 using GymTracker.Core.Training;
@@ -100,14 +101,16 @@ public partial class RoutineExerciseViewModel(IRepository<RoutineExercise> items
         Alternative = "";
     }
 
-    [RelayCommand]
-    private async Task RemoveAsync()
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task RemoveAsync() => UiGuard.RunAsync("Quitar ejercicio", async () =>
     {
-        var ok = await Shell.Current.DisplayAlertAsync("Quitar ejercicio", $"¿Quitar «{Name}» de este día?", "Quitar", "Cancelar");
+        var ok = await UiGuard.ConfirmAsync("Quitar ejercicio", $"¿Quitar «{Name}» de este día?", "Quitar");
         if (!ok) return;
-        await items.DeleteAsync(_id);
+        var removed = await items.DeleteAsync(_id);
+        if (!removed.IsSuccess) { Error = removed.Error!; return; }
+        _item = null;
         await Shell.Current.GoToAsync("..");
-    }
+    });
 
     /// <summary>Guarda lo escrito antes de ir a elegir la alternativa, para no perderlo.</summary>
     private async Task SaveSilentlyAsync()

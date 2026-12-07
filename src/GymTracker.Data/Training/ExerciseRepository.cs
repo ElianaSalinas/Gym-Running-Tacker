@@ -1,6 +1,7 @@
 using GymTracker.Core.Abstractions;
 using GymTracker.Core.Common;
 using GymTracker.Core.Entities;
+using GymTracker.Core.Training;
 
 namespace GymTracker.Data.Training;
 
@@ -39,12 +40,20 @@ public sealed class ExerciseRepository(AppDatabase db, IClock clock)
                 """);
             var args = new List<object>();
 
-            // Cada palabra debe aparecer en el nombre, la zona o el equipo.
-            foreach (var word in (filter.Text ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            // Cada palabra (en español o inglés) debe aparecer en el nombre, la zona, el equipo o un músculo.
+            // Las palabras en español se amplían con su traducción (ExerciseSearch): sentadilla → squat.
+            foreach (var group in ExerciseSearch.Terms(filter.Text))
             {
-                var like = "%" + word.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
-                sql.Append(" AND (e.Name LIKE ? ESCAPE '\\' OR e.BodyPart LIKE ? ESCAPE '\\' OR e.Equipment LIKE ? ESCAPE '\\')");
-                args.Add(like); args.Add(like); args.Add(like);
+                var any = new List<string>();
+                foreach (var term in group)
+                {
+                    var like = "%" + term.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
+                    any.Add("e.Name LIKE ? ESCAPE '\\' OR e.BodyPart LIKE ? ESCAPE '\\' OR e.Equipment LIKE ? ESCAPE '\\'" +
+                            " OR EXISTS (SELECT 1 FROM ExerciseMuscle em2 JOIN MuscleGroup m2 ON m2.Id = em2.MuscleGroupId" +
+                            " WHERE em2.ExerciseId = e.Id AND em2.DeletedAt IS NULL AND m2.Name LIKE ? ESCAPE '\\')");
+                    args.Add(like); args.Add(like); args.Add(like); args.Add(like);
+                }
+                sql.Append(" AND (").Append(string.Join(" OR ", any)).Append(')');
             }
             if (filter.MuscleGroupId is { } muscle)
             {

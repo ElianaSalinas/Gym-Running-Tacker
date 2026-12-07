@@ -1,0 +1,90 @@
+<ContentPage
+    x:Class="GymTracker.App.Features.Running.RunTreadmillPage"
+    xmlns:vm="clr-namespace:GymTracker.App.Features.Running"
+    xmlns:controls="clr-namespace:GymTracker.App.Controls"
+    x:DataType="vm:RunTreadmillViewModel"
+    Title="Caminadora">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,12" Spacing="10">
+                <Label Text="Escribe cada tramo con su duración y la velocidad que pusiste en la máquina (o el ritmo, o la distancia que marcó). Para una carrera sin cambios, basta un tramo."
+                       FontSize="13" />
+
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <Entry Text="{Binding Name}" Placeholder="Nombre" MaxLength="60" />
+                    <DatePicker Grid.Column="1" Date="{Binding Date}" MaximumDate="{Binding MaxDate}" Format="d MMM" />
+                    <TimePicker Grid.Column="2" Time="{Binding Time}" />
+                </Grid>
+
+                <controls:SegmentedControl Items="{Binding InputOptions}" SelectedIndex="{Binding InputIndex}" />
+
+                <Grid ColumnDefinitions="*,*,70,44" ColumnSpacing="8" Margin="0,4,0,-6">
+                    <Label Text="Duración (min)" FontSize="12" />
+                    <Label Grid.Column="1" Text="{Binding ValueHeader}" FontSize="12" />
+                    <Label Grid.Column="2" Text="Inclin. %" FontSize="12" />
+                </Grid>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Tramos}" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:TramoRow">
+                            <Border Padding="10,6" StrokeShape="RoundRectangle 10">
+                                <VerticalStackLayout Spacing="0">
+                                    <Label Text="{Binding Label}" FontSize="12" FontFamily="OpenSansSemibold" />
+                                    <Grid ColumnDefinitions="*,*,70,44" ColumnSpacing="8">
+                                        <Entry Text="{Binding Duration}" Placeholder="Ej.: 5" Keyboard="Numeric" />
+                                        <Entry Grid.Column="1" Text="{Binding Value}"
+                                               Placeholder="{Binding ValueHint, Source={RelativeSource AncestorType={x:Type vm:RunTreadmillViewModel}}, x:DataType=vm:RunTreadmillViewModel}"
+                                               Keyboard="{Binding ValueKeyboard, Source={RelativeSource AncestorType={x:Type vm:RunTreadmillViewModel}}, x:DataType=vm:RunTreadmillViewModel}" />
+                                        <Entry Grid.Column="2" Text="{Binding Incline}" Placeholder="0" Keyboard="Numeric" />
+                                        <Button Grid.Column="3" Text="✕" FontSize="18" Padding="0" WidthRequest="44" HeightRequest="44"
+                                                VerticalOptions="Center" BackgroundColor="Transparent"
+                                                TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                                                SemanticProperties.Description="Quitar este tramo" CommandParameter="{Binding .}"
+                                                Command="{Binding RemoveTramoCommand, Source={RelativeSource AncestorType={x:Type vm:RunTreadmillViewModel}}, x:DataType=vm:RunTreadmillViewModel}" />
+                                    </Grid>
+                                    <Label Text="{Binding Result}" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Button Text="+ Añadir tramo" Command="{Binding AddTramoCommand}"
+                        BackgroundColor="Transparent" BorderWidth="1"
+                        BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+
+                <Editor Text="{Binding Notes}" Placeholder="Notas (opcional)" AutoSize="TextChanges" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" Padding="16,10" StrokeThickness="0"
+                BackgroundColor="{AppThemeBinding Light=#FCE4EC, Dark=#3D1A2A}">
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="*,*,*,*">
+                    <VerticalStackLayout>
+                        <Label Text="Distancia" FontSize="11" />
+                        <Label Text="{Binding TotalDistance}" FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="Tiempo" FontSize="11" />
+                        <Label Text="{Binding TotalTime}" FontFamily="OpenSansSemibold" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2">
+                        <Label Text="Ritmo medio" FontSize="11" />
+                        <Label Text="{Binding TotalPace}" FontFamily="OpenSansSemibold" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="3">
+                        <Label Text="Vel. media" FontSize="11" />
+                        <Label Text="{Binding TotalSpeed}" FontFamily="OpenSansSemibold" />
+                    </VerticalStackLayout>
+                </Grid>
+                <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                       IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
+                <Button Text="Guardar" Command="{Binding SaveCommand}" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

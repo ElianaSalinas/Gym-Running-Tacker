@@ -6,6 +6,7 @@
     Title="{Binding Title}">
 
     <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Editar tramos" Command="{Binding EditCommand}" Order="Secondary" />
         <ToolbarItem Text="Borrar" Command="{Binding DeleteCommand}" Order="Secondary" />
     </ContentPage.ToolbarItems>
 
@@ -14,8 +15,14 @@
             <Label Text="{Binding When}" FontSize="13" />
             <Label Text="{Binding Message}" IsVisible="{Binding Message, Converter={StaticResource IsNotNullConverter}}" FontSize="13" />
 
-            <Border StrokeShape="RoundRectangle 12" Padding="0">
+            <Border StrokeShape="RoundRectangle 12" Padding="0" IsVisible="{Binding IsGps}">
                 <controls:RouteView Points="{Binding Points}" HeightRequest="260" />
+            </Border>
+            <Border StrokeShape="RoundRectangle 12" Padding="4" IsVisible="{Binding IsTreadmill}">
+                <VerticalStackLayout>
+                    <Label Text="Velocidad por tramo" FontSize="12" Margin="8,6,0,0" />
+                    <controls:IntervalProfileView Tramos="{Binding Tramos}" Unit="{Binding Unit}" HeightRequest="200" />
+                </VerticalStackLayout>
             </Border>
 
             <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="2">
@@ -26,14 +33,16 @@
                        TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
                 <Label Grid.Row="1" Grid.Column="1" Text="{Binding Time}" FontSize="20" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
                 <Label Grid.Row="1" Grid.Column="2" Text="{Binding Pace}" FontSize="20" FontFamily="OpenSansSemibold" HorizontalOptions="Center" />
-                <Label Grid.Row="2" Text="Desnivel" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" />
-                <Label Grid.Row="2" Grid.Column="1" Text="Pasos" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" />
-                <Label Grid.Row="2" Grid.Column="2" Text="Cadencia" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" />
-                <Label Grid.Row="3" Text="{Binding Elevation}" FontSize="18" HorizontalOptions="Center" />
-                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Steps}" FontSize="18" HorizontalOptions="Center" />
-                <Label Grid.Row="3" Grid.Column="2" Text="{Binding Cadence}" FontSize="18" HorizontalOptions="Center" />
+                <Label Grid.Row="2" Text="Desnivel" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" IsVisible="{Binding IsGps}" />
+                <Label Grid.Row="2" Grid.Column="1" Text="Pasos" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" IsVisible="{Binding IsGps}" />
+                <Label Grid.Row="2" Grid.Column="2" Text="Cadencia" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" IsVisible="{Binding IsGps}" />
+                <Label Grid.Row="3" Text="{Binding Elevation}" FontSize="18" HorizontalOptions="Center" IsVisible="{Binding IsGps}" />
+                <Label Grid.Row="3" Grid.Column="1" Text="{Binding Steps}" FontSize="18" HorizontalOptions="Center" IsVisible="{Binding IsGps}" />
+                <Label Grid.Row="3" Grid.Column="2" Text="{Binding Cadence}" FontSize="18" HorizontalOptions="Center" IsVisible="{Binding IsGps}" />
+                <Label Grid.Row="2" Grid.ColumnSpan="3" Text="Velocidad media" FontSize="12" HorizontalOptions="Center" Margin="0,12,0,0" IsVisible="{Binding IsTreadmill}" />
+                <Label Grid.Row="3" Grid.ColumnSpan="3" Text="{Binding AverageSpeed}" FontSize="18" HorizontalOptions="Center" IsVisible="{Binding IsTreadmill}" />
             </Grid>
-            <Label FontSize="12" HorizontalOptions="Center">
+            <Label FontSize="12" HorizontalOptions="Center" IsVisible="{Binding IsGps}">
                 <Label.FormattedText>
                     <FormattedString>
                         <Span Text="Tiempo total con paradas: " />
@@ -41,6 +50,22 @@
                     </FormattedString>
                 </Label.FormattedText>
             </Label>
+
+            <Label Text="Tramos" FontSize="18" FontFamily="OpenSansSemibold" IsVisible="{Binding IsTreadmill}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding TramoRows}" Spacing="8" IsVisible="{Binding IsTreadmill}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TramoSummaryRow">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Label}" FontFamily="OpenSansSemibold" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                            <Label Text="{Binding Detail}" FontSize="13" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Button Text="Editar tramos" Command="{Binding EditCommand}" IsVisible="{Binding IsTreadmill}"
+                    BackgroundColor="Transparent" BorderWidth="1"
+                    BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            <Label Text="{Binding Notes}" FontSize="13" IsVisible="{Binding Notes, Converter={StaticResource IsStringNotNullOrEmptyConverter}}" />
 
             <Button Text="Compartir imagen" Command="{Binding ShareCommand}" />
             <Button Text="Guardar imagen en el teléfono" Command="{Binding SaveImageCommand}" BackgroundColor="Transparent" BorderWidth="1"

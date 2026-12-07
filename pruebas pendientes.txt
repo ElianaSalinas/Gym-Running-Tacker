@@ -28,7 +28,7 @@ Módulo 3 — Ejercicios y rutinas
 [ ] Abrir un ejercicio: músculos principales/secundarios e instrucciones en español.
 [ ] Biblioteca > Nuevo: crear un ejercicio propio con músculos; aparece primero en la lista con la marca "Propio".
 [ ] Ficha de un ejercicio > ⋮ > Crear variante; Editar y Borrar solo funcionan en los propios.
-[ ] Entrenar > Nueva rutina: pide nombre y crea "Día 1".
+[x] Entrenar > Nueva rutina: pide nombre y crea "Día 1". (probado 2026-12-06 por adb)
 [ ] Rutina > Añadir día; tocar un día > Añadir ejercicio (elige desde la biblioteca y vuelve).
 [ ] Tocar un ejercicio del día: cambiar series, repeticiones mín./máx., descanso, notas; Guardar.
 [ ] Elegir una alternativa y quitarla.
@@ -141,5 +141,36 @@ Módulo 8 — Running (GPS)
 [ ] Inicio > "Últimos 7 días" muestra los km corridos; Gráficos > Correr muestra km por día/semana.
 [ ] "+ Registrar" > Carrera abre Correr.
 [ ] Exportar JSON incluye RunSession y RunPoint.
+
+Rutinas (arreglos)
+------------------
+[ ] Entrenar > Nueva rutina: escribir nombre > Crear: abre la rutina con "Día 1" y aparece en Mis rutinas al volver.
+[x] En la rutina, botón rojo "Borrar rutina" (abajo, junto a Añadir día): pide confirmar y la rutina desaparece de la lista. (probado 2026-12-06 por adb)
+[x] En la rutina, ✕ junto a un día: lo borra (con confirmación). (probado 2026-12-06 por adb)
+[x] Dentro de un día, ✕ junto a un ejercicio: lo quita del día al momento (con confirmación). (probado 2026-12-06 por adb)
+[ ] Abrir un ejercicio del día > "Quitar de este día" (al final): también lo quita.
+[ ] Si algo falla, sale un aviso "Algo falló" con el motivo: anotarlo aquí.
+
+Búsqueda de ejercicios en español
+---------------------------------
+[ ] Biblioteca: buscar "sentadilla", "press banca", "peso muerto", "jalón al pecho", "curl martillo", "zancadas", "elevaciones laterales": salen los ejercicios correspondientes (los nombres siguen en inglés).
+[ ] Buscar por músculo en español: "glúteo", "pecho", "bíceps", con y sin tilde.
+[ ] Buscar en inglés sigue funcionando ("squat", "bench press").
+
+Caminadora (carreras escritas a mano, por tramos)
+-------------------------------------------------
+[x] Entrenar > Correr > "Registrar caminadora": abre el formulario con un tramo vacío. (probado 2026-12-06 por adb)
+[ ] Un tramo: 30 (min) y 9 (km/h): abajo sale 4,50 km · 30:00 · 6:40 /km · 9,0 km/h.
+[x] Tres tramos: 5 min a 6, 20 min a 10, 5 min a 6: cada tramo muestra "min 0:00–5:00", etc., y su distancia; total 4,33 km en 30:00. (probado 2026-12-06 por adb)
+[x] "+ Añadir tramo" copia la velocidad del anterior; ✕ quita un tramo. (probado 2026-12-06 por adb)
+[ ] Cambiar a "Ritmo": los valores pasan a min/km (6:00, 10:00…); escribir 6:30 con el teclado normal.
+[ ] Cambiar a "Distancia": escribir la distancia que marcó la máquina por tramo.
+[ ] Inclinación opcional por tramo; sale en el resumen.
+[x] Guardar: abre el resumen con el perfil de velocidades (bloques rosa), los tramos y la velocidad media; no hay mapa. (probado 2026-12-06 por adb)
+[ ] ⋮ > Editar tramos (o el botón): cambiar un tramo y guardar; el resumen se actualiza. (por adb solo se comprobó que carga los tramos guardados)
+[ ] Compartir imagen: el PNG muestra el perfil de tramos en vez de la ruta.
+[ ] En el historial sale "Caminadora · fecha"; cuenta en Inicio (7 días) y en Gráficos > Correr.
+[ ] "+ Registrar" > Caminadora abre el formulario.
+[ ] Borrar la carrera y restaurarla desde la papelera: vuelven sus tramos.
 
 Cuando se prueben, marcar con [x] y anotar la fecha.

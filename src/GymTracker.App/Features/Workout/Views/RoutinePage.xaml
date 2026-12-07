@@ -17,7 +17,7 @@
             <Editor Text="{Binding Notes}" AutoSize="TextChanges" Placeholder="Opcional" />
             <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" IsVisible="{Binding Error, Converter={StaticResource IsNotNullConverter}}" />
             <Label Text="Días" FontSize="18" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
-            <Label Text="Toca un día para editarlo. Mantén pulsado y arrastra para cambiar el orden." FontSize="12" />
+            <Label Text="Toca un día para editarlo; ✕ lo borra. Mantén pulsado y arrastra para cambiar el orden." FontSize="12" />
         </VerticalStackLayout>
 
         <CollectionView x:Name="DaysList" Grid.Row="1" ItemsSource="{Binding Days}" SelectionMode="None"
@@ -29,15 +29,25 @@
                             <TapGestureRecognizer CommandParameter="{Binding .}"
                                 Command="{Binding OpenDayCommand, Source={RelativeSource AncestorType={x:Type vm:RoutineViewModel}}, x:DataType=vm:RoutineViewModel}" />
                         </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="2">
-                            <Label Text="{Binding Name}" FontSize="16" FontFamily="OpenSansSemibold" />
-                            <Label Text="{Binding Info}" FontSize="13" LineBreakMode="TailTruncation" MaxLines="2" />
-                        </VerticalStackLayout>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Name}" FontSize="16" FontFamily="OpenSansSemibold" />
+                                <Label Text="{Binding Info}" FontSize="13" LineBreakMode="TailTruncation" MaxLines="2" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="✕" FontSize="18" Padding="0" WidthRequest="44" HeightRequest="44"
+                                    VerticalOptions="Center" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}"
+                                    SemanticProperties.Description="Borrar este día" CommandParameter="{Binding .}"
+                                    Command="{Binding DeleteDayCommand, Source={RelativeSource AncestorType={x:Type vm:RoutineViewModel}}, x:DataType=vm:RoutineViewModel}" />
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button Grid.Row="2" Text="Añadir día" Command="{Binding AddDayCommand}" />
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Button Text="Añadir día" Command="{Binding AddDayCommand}" />
+            <Button Grid.Column="1" Text="Borrar rutina" Command="{Binding DeleteCommand}"
+                    BackgroundColor="Transparent" BorderWidth="1" BorderColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" TextColor="{AppThemeBinding Light=#B3261E, Dark=#F2B8B5}" />
+        </Grid>
     </Grid>
 </ContentPage>

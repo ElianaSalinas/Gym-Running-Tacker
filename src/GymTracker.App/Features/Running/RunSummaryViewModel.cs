@@ -12,15 +12,19 @@ namespace GymTracker.App.Features.Running;
 
 public sealed record SplitRow(string Label, string Pace, double Bar);
 
-/// <summary>Resumen de una carrera: ruta, cifras, parciales e imagen para compartir.</summary>
+public sealed record TramoSummaryRow(string Label, string Detail);
+
+/// <summary>Resumen de una carrera: ruta (o tramos en caminadora), cifras, parciales e imagen para compartir.</summary>
 public partial class RunSummaryViewModel(IRunRepository runs, ProfileService profiles, IFileSaver fileSaver) : ObservableObject, IQueryAttributable
 {
     private Guid _id;
     private RunSession? _run;
     private IReadOnlyList<GeoSample> _samples = [];
     private DistanceUnit _unit;
+    private IReadOnlyList<TreadmillTramo> _tramos = [];
 
     public ObservableCollection<SplitRow> Splits { get; } = [];
+    public ObservableCollection<TramoSummaryRow> TramoRows { get; } = [];
 
     [ObservableProperty] public partial string Title { get; set; } = "Carrera";
     [ObservableProperty] public partial string When { get; set; } = "";
@@ -34,6 +38,12 @@ public partial class RunSummaryViewModel(IRunRepository runs, ProfileService pro
     [ObservableProperty] public partial bool HasSplits { get; set; }
     [ObservableProperty] public partial IReadOnlyList<GeoSample> Points { get; set; } = [];
     [ObservableProperty] public partial string? Message { get; set; }
+    [ObservableProperty] public partial bool IsTreadmill { get; set; }
+    [ObservableProperty] public partial bool IsGps { get; set; } = true;
+    [ObservableProperty] public partial IReadOnlyList<TreadmillTramo> Tramos { get; set; } = [];
+    [ObservableProperty] public partial DistanceUnit Unit { get; set; }
+    [ObservableProperty] public partial string AverageSpeed { get; set; } = "";
+    [ObservableProperty] public partial string Notes { get; set; } = "";
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
@@ -60,6 +70,31 @@ public partial class RunSummaryViewModel(IRunRepository runs, ProfileService pro
         Steps = _run.Steps > 0 ? RunText.Steps(_run.Steps) : "—";
         Cadence = RunText.Cadence(_run.Steps, _run.MovingSeconds);
         Points = _samples;
+        Unit = _unit;
+        IsTreadmill = _run.Kind == RunKind.Treadmill;
+        IsGps = !IsTreadmill;
+        Notes = _run.Notes;
+        AverageSpeed = TreadmillMath.FormatSpeed(TreadmillMath.Speed(_run.MovingSeconds, _run.DistanceM, _unit), _unit);
+
+        TramoRows.Clear();
+        _tramos = [];
+        if (IsTreadmill)
+        {
+            var intervals = await runs.GetIntervalsAsync(_id);
+            if (!intervals.IsSuccess) { Message = intervals.Error; return; }
+            _tramos = intervals.Value!.Select(i => new TreadmillTramo(i.Seconds, i.DistanceM)).ToList();
+            var start = 0.0;
+            foreach (var i in intervals.Value!)
+            {
+                var speed = TreadmillMath.FormatSpeed(TreadmillMath.Speed(i.Seconds, i.DistanceM, _unit), _unit);
+                var incline = i.InclinePercent is { } inc && inc > 0 ? $" · {inc:0.#} % incl." : "";
+                TramoRows.Add(new TramoSummaryRow(
+                    $"{RunMath.FormatDuration(start)}–{RunMath.FormatDuration(start + i.Seconds)}",
+                    $"{speed} · {RunText.AveragePace(i.Seconds, i.DistanceM, _unit)} · {RunText.Distance(i.DistanceM, _unit)}{incline}"));
+                start += i.Seconds;
+            }
+        }
+        Tramos = _tramos;
 
         // Parciales por km (o milla); la barra compara cada uno con el más lento.
         var stats = RunMath.Compute(_samples, _unit);
@@ -75,7 +110,7 @@ public partial class RunSummaryViewModel(IRunRepository runs, ProfileService pro
     {
         if (_run is null) return null;
         var name = $"carrera-{_run.StartedAt.ToLocalTime():yyyyMMdd-HHmm}.png";
-        return (name, RunImage.Render(_run, _samples, _unit));
+        return (name, RunImage.Render(_run, _samples, _unit, _tramos));
     }
 
     [RelayCommand]
@@ -96,12 +131,19 @@ public partial class RunSummaryViewModel(IRunRepository runs, ProfileService pro
         Message = saved.IsSuccessful ? $"Imagen guardada: {saved.FilePath}" : "No se guardó la imagen.";
     }
 
-    [RelayCommand]
-    private async Task DeleteAsync()
+    [RelayCommand(AllowConcurrentExecutions = true)]
+    private Task DeleteAsync() => UiGuard.RunAsync("Borrar carrera", async () =>
     {
         if (_run is null) return;
-        if (!await Shell.Current.DisplayAlertAsync("Borrar carrera", "Se guarda 30 días en la papelera.", "Borrar", "Cancelar")) return;
-        await runs.DeleteAsync(_run.Id);
+        if (!await UiGuard.ConfirmAsync("Borrar carrera", "Se guarda 30 días en la papelera.", "Borrar")) return;
+        var deleted = await runs.DeleteAsync(_run.Id);
+        if (!deleted.IsSuccess) { Message = deleted.Error; return; }
         await Shell.Current.GoToAsync("..");
-    }
+    });
+
+    /// <summary>Solo en caminadora: cambiar los tramos escritos.</summary>
+    [RelayCommand]
+    private Task EditAsync() => _run is { Kind: RunKind.Treadmill }
+        ? Shell.Current.GoToAsync("runtreadmill", new Dictionary<string, object> { ["id"] = _run.Id })
+        : Task.CompletedTask;
 }
